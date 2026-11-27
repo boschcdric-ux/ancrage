@@ -4,6 +4,7 @@ import './core/styles.css';
 import './style/fonts.css';
 import './style/palettes.css';
 import './style/surface-neo.css';
+import './style/bouton-onde.css';
 import {
   syncFromPocketBase,
   getSyncIndicatorState,

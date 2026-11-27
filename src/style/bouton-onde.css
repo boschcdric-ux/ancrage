@@ -1,0 +1,51 @@
+/* Bouton principal « à ondulation » : au survol, au focus clavier ou à l'appui (tactile),
+   une vague de la couleur de survol monte du bas du bouton.
+   Inspiré du bouton de shah1345 (Uiverse.io, MIT, Copyright (c) 2023 Uiverse.io).
+   La vague reprend --accent-hover, déjà prévu pour le texte --text-on-accent : le contraste ne change pas.
+   Sans mouvement (prefers-reduced-motion) : simple changement de couleur, sans vague. */
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: -1;
+  width: 150%;
+  height: 190%;
+  border-radius: 50%;
+  background: var(--accent-hover);
+  transform: translateX(-50%) scale(1.25, 1);
+  transition: top 0.5s 0.05s cubic-bezier(0.55, 0, 0.1, 1), transform 0.5s 0.05s cubic-bezier(0.55, 0, 0.1, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::before,
+.btn-primary:focus-visible::before,
+.btn-primary:active::before {
+  top: -45%;
+  transform: translateX(-50%) scale(0.8, 1.3);
+}
+
+.btn-primary:disabled::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::before {
+    display: none;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+}
