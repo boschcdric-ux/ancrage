@@ -24,7 +24,7 @@ function setPalette(palette) {
 }
 
 const SURFACE_KEY = 'ancrage-surface';
-const SURFACES = ['plat', 'relief'];
+const SURFACES = ['plat', 'relief', 'vitrail'];
 
 function getSurface() {
   try {
@@ -45,7 +45,7 @@ function setSurface(surface) {
 
 function applySurface() {
   const x = getSurface();
-  if (x === 'relief') document.documentElement.setAttribute('data-surface', 'relief');
+  if (x !== 'plat') document.documentElement.setAttribute('data-surface', x);
   else document.documentElement.removeAttribute('data-surface');
 }
 

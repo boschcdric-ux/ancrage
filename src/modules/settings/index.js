@@ -80,7 +80,8 @@ const PALETTE_OPTIONS = [
 
 const SURFACE_OPTIONS = [
   { id: 'plat', label: 'Plat' },
-  { id: 'relief', label: 'Relief' }
+  { id: 'relief', label: 'Relief' },
+  { id: 'vitrail', label: 'Vitrail' }
 ];
 
 function buildSurfaceOptions() {
