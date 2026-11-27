@@ -339,7 +339,7 @@ function formatArchiveDateLabel(archivedDate) {
 
 function createArchivedTaskLine(task) {
   const badge = task.tagId ? renderTagBadge(task.tagId) : '';
-  const star = task.priority ? `<span aria-hidden="true">${iconeDepuisEmoji('⭐')} </span>` : '';
+  const star = task.priority ? '<span aria-hidden="true">⭐ </span>' : '';
   const done = task.completed ? ' ✓' : '';
   return `<li class="tasks__archive-line">${star}${badge}<span class="tasks__archive-line-text">${escapeHtml(task.text)}${done}</span></li>`;
 }
@@ -526,7 +526,7 @@ function createDashboardPreview(tasks = []) {
       ${tasks
         .map((task) => {
           const badge = task.tagId ? renderTagBadge(task.tagId) : '';
-          const star = task.priority ? `<span class="tasks-widget__star" aria-hidden="true">${iconeDepuisEmoji('⭐')}</span> ` : '';
+          const star = task.priority ? '<span class="tasks-widget__star" aria-hidden="true">⭐</span> ' : '';
           return `<li class="tasks-widget__item">${star}${badge}<span class="tasks-widget__item-text">${escapeHtml(task.text)}</span></li>`;
         })
         .join('')}
