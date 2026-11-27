@@ -1130,4 +1130,7 @@ body:has(.focus--active) .module-help-trigger,
   display: inline-block;
   vertical-align: -0.2em;
   flex-shrink: 0;
+  /* Le clic sur une icône doit arriver au bouton parent : une cible SVG n'est pas un HTMLElement et
+     beaucoup de gestionnaires (navigation, modules) rejettent les cibles qui n'en sont pas. */
+  pointer-events: none;
 }
