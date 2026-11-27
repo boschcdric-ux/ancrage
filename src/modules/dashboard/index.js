@@ -446,7 +446,7 @@ function mountNowWelcomeBlock(nowData) {
   host.className = 'now-dashboard-host';
   host.innerHTML = `
     <button type="button" class="btn now-dashboard-cta" data-dashboard-nav="now" aria-label="Ouvrir Que faire maintenant">
-      🧭 Que faire ?
+      ${iconeDepuisEmoji('🧭')} Que faire ?
     </button>
     ${compactHtml}
   `;
