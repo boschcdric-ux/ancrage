@@ -1,3 +1,4 @@
+import { iconeDepuisEmoji } from '../../core/icons.js';
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -132,7 +133,7 @@ export function createMainView(model) {
   return `
     <section class="planning planning--main animate-fade-in">
       <article class="planning-today-card card">
-        <h1 class="planning-today-card__title">📅 Aujourd'hui — ${escapeHtml(card.dateLabel)}</h1>
+        <h1 class="planning-today-card__title">${iconeDepuisEmoji('📅')} Aujourd'hui — ${escapeHtml(card.dateLabel)}</h1>
         <p class="planning-today-card__meta">${escapeHtml(card.weekLabel)} · ${escapeHtml(card.cycleLabel)}</p>
         <div class="planning-today-card__body">
           ${renderTodayBody(card)}
@@ -152,7 +153,7 @@ export function createMainView(model) {
           🏖 ${escapeHtml(holidaysLabel)}
         </button>
         <button type="button" class="btn btn-primary planning-actions__btn" data-planning-open-config>
-          ⚙ Configurer
+          ${iconeDepuisEmoji('⚙')} Configurer
         </button>
       </footer>
     </section>
@@ -297,7 +298,7 @@ export function createConfigView(model) {
           'data-planning-ref-date'
         )}
 
-        <button type="submit" class="btn btn-primary planning-config__save">💾 Sauvegarder</button>
+        <button type="submit" class="btn btn-primary planning-config__save">${iconeDepuisEmoji('💾')} Sauvegarder</button>
       </form>
     </section>
   `;
@@ -351,7 +352,7 @@ export function createDayEditModal({ dateKey, dateLabel, schedule, slot2Open }) 
 
         <label class="planning-modal__check">
           <input type="checkbox" data-planning-day-overtime ${schedule.overtime ? 'checked' : ''} />
-          <span>⚡ Heure supplémentaire</span>
+          <span>${iconeDepuisEmoji('⚡')} Heure supplémentaire</span>
         </label>
 
         <div class="planning-modal__actions">
@@ -368,7 +369,7 @@ export function createDashboardWidgetHtml({ state, slotsSummary, hasOvertime }) 
     return `<div class="planning-widget"><p class="planning-widget__line">😴 Repos aujourd'hui</p></div>`;
   }
   if (state === 'unconfigured') {
-    return `<div class="planning-widget"><p class="planning-widget__line">⚙ Configurer le planning</p></div>`;
+    return `<div class="planning-widget"><p class="planning-widget__line">${iconeDepuisEmoji('⚙')} Configurer le planning</p></div>`;
   }
   const ot = hasOvertime ? '<p class="planning-widget__line planning-overtime">⚡ Heure sup</p>' : '';
   return `

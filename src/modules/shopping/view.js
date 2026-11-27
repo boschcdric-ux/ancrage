@@ -1,3 +1,4 @@
+import { iconeDepuisEmoji } from '../../core/icons.js';
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -209,7 +210,7 @@ function renderShoppingList(store, bounceIds = null, editingItemId = null) {
     blocks.push(`
       <section class="shopping__cat" aria-labelledby="shopping-cat-${cat.id}">
         <h3 class="shopping__cat-title" id="shopping-cat-${cat.id}">
-          <span aria-hidden="true">${cat.emoji}</span> ${escapeHtml(cat.label)}
+          <span aria-hidden="true">${iconeDepuisEmoji(cat.emoji)}</span> ${escapeHtml(cat.label)}
         </h3>
         <ul class="shopping__item-list">
           ${all.map((it) => renderItemRow(it, bounceIds, editingItemId)).join('')}
@@ -240,7 +241,7 @@ function renderQuickChips(store) {
   const presetChips = QUICK_PRESETS.map(
     (p) => `
     <button type="button" class="shopping__chip" data-shopping-quick="${escapeHtml(p.name)}" data-shopping-quick-cat="${p.category}">
-      <span class="shopping__chip-emoji" aria-hidden="true">${p.emoji}</span>
+      <span class="shopping__chip-emoji" aria-hidden="true">${iconeDepuisEmoji(p.emoji)}</span>
       <span>${escapeHtml(p.name)}</span>
     </button>
   `
@@ -274,7 +275,7 @@ function createShoppingOnboardingShell() {
   return `
     <section class="shopping shopping--onboard animate-fade-in">
       <header class="shopping__header">
-        <h1 class="shopping__title">Courses 🛒</h1>
+        <h1 class="shopping__title">Courses ${iconeDepuisEmoji('🛒')}</h1>
         <p class="shopping__subtitle">
           Ta liste de courses avec budget en temps réel. Zéro prise de tête en rayon.
         </p>
@@ -346,7 +347,7 @@ function createShoppingOnboardingShell() {
 
       <div class="shopping__onboard-actions">
         <button type="button" class="btn btn-primary shopping__onboard-start" data-shopping-onboard-start>
-          Commencer 🛒
+          Commencer ${iconeDepuisEmoji('🛒')}
         </button>
         <button type="button" class="shopping__onboard-skip" data-shopping-onboard-skip>
           Passer →
@@ -412,7 +413,7 @@ function createShoppingShell(addCategory = 'autre') {
 
       <div class="shopping__footer-actions">
         <button type="button" class="btn btn-primary shopping__finish-btn" data-shopping-finish-open>
-          ✅ Terminer les courses
+          ${iconeDepuisEmoji('✅')} Terminer les courses
         </button>
       </div>
 

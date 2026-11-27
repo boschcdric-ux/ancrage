@@ -64,7 +64,7 @@ function createTasksFilterBar(activeFilter = 'all') {
 function createTaskActionButton(className, label, attrs = '') {
   return `
     <button type="button" class="tasks__item-action ${className}" ${attrs}>
-      <span class="tasks__item-action-icon" aria-hidden="true">${label.icon}</span>
+      <span class="tasks__item-action-icon" aria-hidden="true">${iconeDepuisEmoji(label.icon)}</span>
       <span class="tasks__item-action-label">${escapeHtml(label.text)}</span>
     </button>
   `;

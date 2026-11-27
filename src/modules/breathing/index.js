@@ -1,6 +1,7 @@
 import './style.css';
 import { save, load } from '../../core/storage.js';
 import { createBreathingView } from './view.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 const SESSIONS_KEY = 'breathing:sessions';
 const SETTINGS_KEY = 'breathing:settings';
@@ -590,7 +591,7 @@ const breathingModule = {
         title: 'Respiration',
         content: `
           <div class="breathing-dashboard card">
-            <p class="breathing-dashboard__text">🫁 ${n} session${n > 1 ? 's' : ''} cette semaine</p>
+            <p class="breathing-dashboard__text">${iconeDepuisEmoji('🫁')} ${n} session${n > 1 ? 's' : ''} cette semaine</p>
             <button type="button" class="btn dashboard__link" data-dashboard-nav="breathing">Ouvrir la respiration</button>
           </div>
         `

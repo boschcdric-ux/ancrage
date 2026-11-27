@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 function completionMessage(rate) {
   if (rate <= 0) return "Bonne journée, c'est parti ! 🌅";
@@ -44,7 +45,7 @@ function createHabitItem(habit, completion, streakLabel, frequencyShortLabel, is
 
       <div class="habits__content">
         <p class="habits__name-row">
-          <span class="habits__emoji" aria-hidden="true">${escapeHtml(habit.emoji)}</span>
+          <span class="habits__emoji" aria-hidden="true">${iconeDepuisEmoji(habit.emoji)}</span>
           <span class="habits__name">${escapeHtml(habit.name)}</span>
           <span class="habits__frequency-badge">${escapeHtml(frequencyShortLabel)}</span>
         </p>
@@ -107,7 +108,7 @@ function createHabitManagerItem(habit, index, total) {
     <li class="habits__manage-item card">
       <div class="habits__manage-main">
         <p class="habits__manage-title">
-          <span aria-hidden="true">${escapeHtml(habit.emoji)}</span>
+          <span aria-hidden="true">${iconeDepuisEmoji(habit.emoji)}</span>
           <span>${escapeHtml(habit.name)}</span>
         </p>
         <p class="habits__manage-meta">${escapeHtml(habit.frequencyLabel)}</p>
@@ -243,7 +244,7 @@ function createHistoryDetails(details) {
         ${details.items
           .map(
             (item) =>
-              `<li class="habits__history-item"><span aria-hidden="true">${escapeHtml(item.emoji)}</span> <span>${escapeHtml(item.name)}</span></li>`
+              `<li class="habits__history-item"><span aria-hidden="true">${iconeDepuisEmoji(item.emoji)}</span> <span>${escapeHtml(item.name)}</span></li>`
           )
           .join('')}
       </ul>
@@ -260,7 +261,7 @@ function createOnboardingView(onboardingPetKind) {
   return `
     <section class="habits habits--onboarding animate-fade-in">
       <article class="habits__onboarding card animate-slide-up">
-        <h1 class="habits__onboarding-title">Habitudes 🌱</h1>
+        <h1 class="habits__onboarding-title">Habitudes ${iconeDepuisEmoji('🌱')}</h1>
         <p class="habits__onboarding-lead">Des routines douces, sans punition. Pas de compteur qui repart à zéro.</p>
         <p class="habits__onboarding-question">Tu as un animal de compagnie ?</p>
         <div class="habits__onboarding-picks">
@@ -281,7 +282,7 @@ function createOnboardingView(onboardingPetKind) {
           />
         </div>
         <div class="habits__onboarding-actions">
-          <button type="button" class="btn btn-primary habits__onboarding-start" data-onboarding-start>Commencer 🌱</button>
+          <button type="button" class="btn btn-primary habits__onboarding-start" data-onboarding-start>Commencer ${iconeDepuisEmoji('🌱')}</button>
           <button type="button" class="habits__onboarding-skip" data-onboarding-skip>Passer →</button>
         </div>
       </article>
@@ -359,7 +360,7 @@ function createHabitsView({
           </div>
           <div class="habits__footer">
             <button type="button" class="btn btn-secondary" data-open-habits-panel>Gérer mes habitudes</button>
-            <button type="button" class="habits__pet-link" data-open-pet-settings>⚙️ Mon animal</button>
+            <button type="button" class="habits__pet-link" data-open-pet-settings>${iconeDepuisEmoji('⚙️')} Mon animal</button>
           </div>
         </article>
 
@@ -391,7 +392,7 @@ function createDashboardPreview({ completionRate = 0, habits = [] }) {
           .map(
             (habit) => `
               <li class="habits-widget__item">
-                <span aria-hidden="true">${escapeHtml(habit.emoji)}</span>
+                <span aria-hidden="true">${iconeDepuisEmoji(habit.emoji)}</span>
                 <span>${escapeHtml(habit.name)}</span>
                 <span>${habit.done ? '✓' : '•'}</span>
               </li>

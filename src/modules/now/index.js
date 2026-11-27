@@ -2,6 +2,7 @@ import './style.css';
 import { save, load } from '../../core/storage.js';
 import { navigate } from '../../core/router.js';
 import { createNowView, createDashboardNowCompact } from './view.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 const MOOD_KEY = 'mood:entries';
 const TASKS_KEY = 'tasks:items';
@@ -163,7 +164,7 @@ function resolveDisplayText(item, energyLevel) {
   if (item.text) return item.text;
   if (item.kind === 'habit' && item.habit) {
     const h = item.habit;
-    const label = `${h.name} ${h.emoji}`.trim();
+    const label = `${h.name} ${iconeDepuisEmoji(h.emoji)}`.trim();
     if (energyLevel <= 2) {
       return `Petite victoire facile : ${label}`;
     }
@@ -172,7 +173,7 @@ function resolveDisplayText(item, energyLevel) {
   if (item.kind === 'task' && item.task) {
     const t = item.task;
     if (taskPomodoroVariant(t.id)) {
-      return `Lance un Pomodoro sur : ${t.text} 📋`;
+      return `Lance un Pomodoro sur : ${t.text} ${iconeDepuisEmoji('📋')}`;
     }
     return `Maintenant : ${t.text}`;
   }

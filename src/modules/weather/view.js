@@ -1,3 +1,4 @@
+import { iconeDepuisEmoji } from '../../core/icons.js';
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -142,7 +143,7 @@ function createCurrentCard(data) {
           }
           <p class="weather__description">${escapeHtml(data.description)}</p>
         </div>
-        <span class="weather__icon" aria-hidden="true">${data.emoji}</span>
+        <span class="weather__icon" aria-hidden="true">${iconeDepuisEmoji(data.emoji)}</span>
       </header>
 
       <p class="weather__temperature">${Math.round(data.temperature)}°C</p>
@@ -188,7 +189,7 @@ function createForecastCards(forecastDays = [], selectedIndex = 0) {
               aria-label="Voir la météo du ${escapeHtml(dayName)}"
             >
               <span class="weather__forecast-label">${escapeHtml(dayName)}</span>
-              <span class="weather__forecast-icon" aria-hidden="true">${day.emoji}</span>
+              <span class="weather__forecast-icon" aria-hidden="true">${iconeDepuisEmoji(day.emoji)}</span>
               <span class="weather__forecast-temp">
                 <span>${Math.round(day.min)}°</span>
                 <span>${Math.round(day.max)}°</span>
@@ -258,7 +259,7 @@ function createWeatherWidgetLine(widgetData) {
   if (!widgetData) return '<p class="weather-widget__line">Météo indisponible</p>';
   return `
     <p class="weather-widget__line">
-      ${escapeHtml(widgetData.city)} · ${widgetData.emoji} ${Math.round(widgetData.temperature)}°C · ${escapeHtml(
+      ${escapeHtml(widgetData.city)} · ${iconeDepuisEmoji(widgetData.emoji)} ${Math.round(widgetData.temperature)}°C · ${escapeHtml(
         widgetData.description
       )}
     </p>

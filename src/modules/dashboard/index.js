@@ -162,7 +162,7 @@ function readTaDaData(referenceDate = new Date()) {
     const prev = habitBest.get(c.habitId);
     if (!prev || at >= prev.at) {
       const habit = habitById.get(c.habitId);
-      const label = habit ? `${habit.emoji} ${habit.name}` : 'Habitude';
+      const label = habit ? `${iconeDepuisEmoji(habit.emoji)} ${habit.name}` : 'Habitude';
       habitBest.set(c.habitId, { label, at });
     }
   }

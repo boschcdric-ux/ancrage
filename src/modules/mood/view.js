@@ -1,4 +1,5 @@
 import { escapeHtml, truncate } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 const WEEKDAY_SHORT = ['dim', 'lun', 'mar', 'mer', 'jeu', 'ven', 'sam'];
 
@@ -211,7 +212,7 @@ function createScaleButtons(items, selectedValue, kind) {
               role="radio"
               aria-checked="${selected}"
             >
-              <span class="mood__scale-emoji">${item.emoji}</span>
+              <span class="mood__scale-emoji">${iconeDepuisEmoji(item.emoji)}</span>
               <span class="mood__scale-label">${escapeHtml(item.label)}</span>
             </button>
           `;
@@ -389,7 +390,7 @@ function createDashboardMoodWidget({ todayEntry, chartDays = [], moodTrend = 'st
         </div>
         ${createDashboardMiniChart(chartDays)}
         <div class="mood-widget__insights">
-          <p class="mood-widget__trend"><span class="mood-widget__trend-icon" aria-hidden="true">${trend.icon}</span> Tendance humeur : ${trend.text}</p>
+          <p class="mood-widget__trend"><span class="mood-widget__trend-icon" aria-hidden="true">${iconeDepuisEmoji(trend.icon)}</span> Tendance humeur : ${trend.text}</p>
           ${dominantLine}
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { escapeHtml, truncate } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 const PREDEFINED_TAGS = [
   { id: 'maison', emoji: '🏠', label: 'Maison' },
@@ -12,7 +13,7 @@ const PREDEFINED_TAGS = [
 function renderTagBadge(tagId) {
   const tag = PREDEFINED_TAGS.find((t) => t.id === tagId);
   if (!tag) return '';
-  return `<span class="shared-tag-badge shared-tag-badge--${tag.id}"><span class="shared-tag-badge__emoji" aria-hidden="true">${tag.emoji}</span><span class="shared-tag-badge__label">${escapeHtml(tag.label)}</span></span>`;
+  return `<span class="shared-tag-badge shared-tag-badge--${tag.id}"><span class="shared-tag-badge__emoji" aria-hidden="true">${iconeDepuisEmoji(tag.emoji)}</span><span class="shared-tag-badge__label">${escapeHtml(tag.label)}</span></span>`;
 }
 
 function getListTitle(entry) {
@@ -35,7 +36,7 @@ function createJournalTagFilters(activeTag = 'all') {
       data-journal-filter-tag="${t.id}"
       aria-pressed="${activeTag === t.id ? 'true' : 'false'}"
     >
-      ${t.emoji} ${escapeHtml(t.label)}
+      ${iconeDepuisEmoji(t.emoji)} ${escapeHtml(t.label)}
     </button>
   `
   ).join('');

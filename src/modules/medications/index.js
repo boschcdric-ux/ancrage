@@ -1,6 +1,7 @@
 import './style.css';
 import { save, load, generateUUID } from '../../core/storage.js';
 import { createMainView, createConfigView, MOMENT_ORDER } from './view.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 const LIST_KEY = 'medications:list';
 const TAKEN_KEY = 'medications:taken';
@@ -254,7 +255,7 @@ function scheduleMedicationNotifications() {
         const timerId = setTimeout(() => {
           if (isSlotTakenFromStore(fireDateKey, medId, momentKey)) return;
           try {
-            new Notification(`💊 ${medName}`, {
+            new Notification(`${iconeDepuisEmoji('💊')} ${medName}`, {
               body: `N'oublie pas ton traitement de ${momentLabelForNotif(momentKey)}`
             });
           } catch {
@@ -530,7 +531,7 @@ const medicationsModule = {
       parts.push(`${MOMENT_LABEL_FR[mo]} ${done ? '✓' : '○'}`);
     }
 
-    const content = allDone ? "💊 Tout pris aujourd'hui ✨" : `💊 ${parts.join(' · ')}`;
+    const content = allDone ? "💊 Tout pris aujourd'hui ✨" : `${iconeDepuisEmoji('💊')} ${parts.join(' · ')}`;
 
     return {
       title: 'Médicaments',

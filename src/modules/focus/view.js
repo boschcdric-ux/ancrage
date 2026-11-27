@@ -1,3 +1,4 @@
+import { iconeDepuisEmoji } from '../../core/icons.js';
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -105,7 +106,7 @@ function createAmbienceButtons(currentTheme, ambiences) {
           aria-label="${ambience.label}"
           aria-pressed="${isActive}"
         >
-          <span>${ambience.emoji}</span>
+          <span>${iconeDepuisEmoji(ambience.emoji)}</span>
         </button>
       `;
     })

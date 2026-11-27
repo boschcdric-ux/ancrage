@@ -1,3 +1,4 @@
+import { iconeDepuisEmoji } from './icons.js';
 export const MODULES_HELP = {
   now: {
     title: 'Que faire ? 🧭',
@@ -180,7 +181,7 @@ export function showModuleHelp(moduleId) {
           <span class="module-help-label">Comment ça aide</span>
           <p>${help.why}</p>
         </div>
-        <div class="module-help-tip">💡 ${help.tip}</div>
+        <div class="module-help-tip">${iconeDepuisEmoji('💡')} ${help.tip}</div>
       </div>
       <button type="button" class="btn btn-primary module-help-btn" data-help-close>
         C'est parti !

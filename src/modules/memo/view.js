@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 function escapeRegExp(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -58,7 +59,7 @@ function createSectionRow(section) {
     <article class="memo-section-row animate-slide-up">
       <button type="button" class="memo-section-row__main" data-action="open-section" data-section-id="${section.id}">
         <div class="memo-section-row__leading">
-          <span class="memo-section-row__icon">${escapeHtml(section.icon || '📁')}</span>
+          <span class="memo-section-row__icon">${escapeHtml(section.icon || iconeDepuisEmoji('📁'))}</span>
           <div class="memo-section-row__text">
             <p class="memo-section-row__title">${escapeHtml(section.title || 'Section')}</p>
             <p class="memo-section-row__meta">${count} carte${count > 1 ? 's' : ''}</p>
@@ -98,7 +99,7 @@ function createSearchResultsView(resultsBySection, query) {
         .join('');
       return `
         <section class="memo-search-group">
-          <h3>${escapeHtml(group.section.icon || '📁')} ${escapeHtml(group.section.title || 'Section')}</h3>
+          <h3>${escapeHtml(group.section.icon || iconeDepuisEmoji('📁'))} ${escapeHtml(group.section.title || 'Section')}</h3>
           <div class="memo-search-group__cards">${cardsMarkup}</div>
         </section>
       `;
@@ -115,7 +116,7 @@ function createHomeView({ sections, query, resultsBySection }) {
   return `
     <section class="memo animate-fade-in">
       <header class="memo__top">
-        <h1>Mémo 🗒️</h1>
+        <h1>Mémo ${iconeDepuisEmoji('🗒️')}</h1>
         <input
           type="search"
           class="memo-search-input"
@@ -154,7 +155,7 @@ function createSectionView(section, cards, colorPresets) {
         >
           <div class="memo-card-row__top">
             <strong>${escapeHtml(card.title || 'Sans titre')}</strong>
-            <span>${card.pinned ? '📌' : ''}</span>
+            <span>${card.pinned ? iconeDepuisEmoji('📌') : ''}</span>
           </div>
           <p>${escapeHtml(cardPreview(card, 140))}</p>
         </button>
@@ -167,7 +168,7 @@ function createSectionView(section, cards, colorPresets) {
     <section class="memo animate-fade-in">
       <header class="memo-head">
         <button type="button" class="btn btn-secondary memo-btn-icon" data-action="back-home">←</button>
-        <h2>${escapeHtml(section.icon || '📁')} ${escapeHtml(section.title || 'Section')}</h2>
+        <h2>${escapeHtml(section.icon || iconeDepuisEmoji('📁'))} ${escapeHtml(section.title || 'Section')}</h2>
         <button type="button" class="btn btn-secondary memo-btn-icon" data-action="rename-section" data-section-id="${section.id}">✏️</button>
       </header>
 
@@ -196,7 +197,7 @@ function createCardView(section, card, colorPresets) {
       </header>
 
       <article class="${classNames}"${styleAttr}>
-        <div class="memo-card-full__meta">${escapeHtml(section.icon || '📁')} ${escapeHtml(section.title || 'Section')} ${card.pinned ? '• 📌 Épinglée' : ''}</div>
+        <div class="memo-card-full__meta">${escapeHtml(section.icon || iconeDepuisEmoji('📁'))} ${escapeHtml(section.title || 'Section')} ${card.pinned ? '• 📌 Épinglée' : ''}</div>
         <div class="memo-card-full__content">${escapeHtml(card.content || '').replaceAll('\n', '<br />')}</div>
       </article>
 

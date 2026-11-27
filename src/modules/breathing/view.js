@@ -1,3 +1,4 @@
+import { iconeDepuisEmoji } from '../../core/icons.js';
 function escapeHtml(value = '') {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -16,7 +17,7 @@ function renderProgramCards(programs, selectedId) {
       data-breathing-set-program="${escapeHtml(prog.id)}"
       aria-pressed="${selectedId === prog.id}"
     >
-      <span class="breathing__program-emoji" aria-hidden="true">${prog.emoji}</span>
+      <span class="breathing__program-emoji" aria-hidden="true">${iconeDepuisEmoji(prog.emoji)}</span>
       <span class="breathing__program-label">${escapeHtml(prog.label)}</span>
       <span class="breathing__program-desc">${escapeHtml(prog.description)}</span>
     </button>
@@ -177,7 +178,7 @@ function createBreathingView(state) {
     <section class="breathing" aria-labelledby="breathing-heading">
       <header class="breathing__header">
         <div class="breathing__titles">
-          <h1 id="breathing-heading" class="breathing__title">${escapeHtml(program.emoji)} ${escapeHtml(program.label)}</h1>
+          <h1 id="breathing-heading" class="breathing__title">${iconeDepuisEmoji(program.emoji)} ${escapeHtml(program.label)}</h1>
           <p class="breathing__subtitle">${escapeHtml(program.description)}</p>
         </div>
         ${

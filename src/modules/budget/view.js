@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 export function formatMoneyEUR(n) {
   const v = Number(n);
@@ -368,7 +369,7 @@ export function renderCategorySettings(categories) {
     .map(
       (c) => `
     <button type="button" class="budget__cat-tile" data-budget-cat-edit="${escapeHtml(c.id)}">
-      <span class="budget__cat-tile-emoji" aria-hidden="true">${escapeHtml(c.emoji)}</span>
+      <span class="budget__cat-tile-emoji" aria-hidden="true">${iconeDepuisEmoji(c.emoji)}</span>
       <span class="budget__cat-tile-label">${escapeHtml(c.label)}</span>
     </button>
   `
@@ -382,7 +383,7 @@ export function renderExpenseCategoryPicker(categories, selectedId) {
       const on = c.id === selectedId ? 'is-selected' : '';
       return `
       <button type="button" class="budget__pick ${on}" data-budget-pick-cat="${escapeHtml(c.id)}" aria-pressed="${c.id === selectedId}">
-        <span class="budget__pick-emoji" aria-hidden="true">${escapeHtml(c.emoji)}</span>
+        <span class="budget__pick-emoji" aria-hidden="true">${iconeDepuisEmoji(c.emoji)}</span>
         <span class="budget__pick-label">${escapeHtml(c.label)}</span>
       </button>
     `;
@@ -416,7 +417,7 @@ export function renderProjectCard(project) {
           />
         </svg>
         <div class="budget__ring-center">
-          <span class="budget__ring-emoji">${escapeHtml(project.emoji)}</span>
+          <span class="budget__ring-emoji">${iconeDepuisEmoji(project.emoji)}</span>
           <span class="budget__ring-pct">${Math.round(pct)}%</span>
         </div>
       </div>
@@ -472,7 +473,7 @@ export function renderDistribution(projects, totalBalance) {
       ${active
         .map(
           (p) => `
-        <li><span class="budget__dist-dot" aria-hidden="true">${escapeHtml(p.emoji)}</span> ${escapeHtml(p.name)} — ${formatMoneyEUR(p.current)}</li>
+        <li><span class="budget__dist-dot" aria-hidden="true">${iconeDepuisEmoji(p.emoji)}</span> ${escapeHtml(p.name)} — ${formatMoneyEUR(p.current)}</li>
       `
         )
         .join('')}
@@ -509,7 +510,7 @@ export function renderCategoryTotals(totals, categories, month) {
     .sort((a, b) => b[1] - a[1])
     .map(([id, amt]) => {
       const c = map.get(id);
-      const label = c ? `${c.emoji} ${c.label}` : id;
+      const label = c ? `${iconeDepuisEmoji(c.emoji)} ${c.label}` : id;
       return `<tr><td>${escapeHtml(label)}</td><td class="budget__td-num">${formatMoneyEUR(amt)}</td></tr>`;
     })
     .join('');
@@ -533,7 +534,7 @@ export function renderHistoryList(expenses, categories) {
   return expenses
     .map((e) => {
       const c = map.get(e.category);
-      const lab = c ? `${c.emoji} ${c.label}` : e.category;
+      const lab = c ? `${iconeDepuisEmoji(c.emoji)} ${c.label}` : e.category;
       const src = e.source === 'shopping' ? '<span class="budget__src">Courses</span>' : '';
       return `
       <li class="budget__hist-item">
