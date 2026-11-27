@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 /** Tags prédéfinis communs (ids sans accent pour les classes CSS) */
 const PREDEFINED_TAGS = [
@@ -13,7 +14,7 @@ const PREDEFINED_TAGS = [
 function renderTagBadge(tagId) {
   const tag = PREDEFINED_TAGS.find((t) => t.id === tagId);
   if (!tag) return '';
-  return `<span class="shared-tag-badge shared-tag-badge--${tag.id}"><span class="shared-tag-badge__emoji" aria-hidden="true">${tag.emoji}</span><span class="shared-tag-badge__label">${escapeHtml(tag.label)}</span></span>`;
+  return `<span class="shared-tag-badge shared-tag-badge--${tag.id}"><span class="shared-tag-badge__emoji" aria-hidden="true">${iconeDepuisEmoji(tag.emoji)}</span><span class="shared-tag-badge__label">${escapeHtml(tag.label)}</span></span>`;
 }
 
 function renderTagDot(taskId, tagId) {
@@ -32,7 +33,7 @@ function createTasksFilterBar(activeFilter = 'all') {
       data-task-filter-tag="${t.id}"
       aria-pressed="${activeFilter === t.id ? 'true' : 'false'}"
     >
-      ${t.emoji} ${escapeHtml(t.label)}
+      ${iconeDepuisEmoji(t.emoji)} ${escapeHtml(t.label)}
     </button>
   `
   ).join('');
@@ -54,7 +55,7 @@ function createTasksFilterBar(activeFilter = 'all') {
         data-task-filter="priority"
         aria-pressed="${activeFilter === 'priority' ? 'true' : 'false'}"
       >
-        ⭐ Prioritaires
+        ${iconeDepuisEmoji('⭐')} Prioritaires
       </button>
     </div>
   `;
@@ -74,7 +75,7 @@ function createTagMenu(taskId, isOpen) {
     `<button type="button" class="tasks__tag-menu-item" data-task-tag-pick="${taskId}" data-tag-id="">Aucun tag</button>`,
     ...PREDEFINED_TAGS.map(
       (t) =>
-        `<button type="button" class="tasks__tag-menu-item" data-task-tag-pick="${taskId}" data-tag-id="${t.id}">${t.emoji} ${escapeHtml(t.label)}</button>`
+        `<button type="button" class="tasks__tag-menu-item" data-task-tag-pick="${taskId}" data-tag-id="${t.id}">${iconeDepuisEmoji(t.emoji)} ${escapeHtml(t.label)}</button>`
     )
   ].join('');
 
@@ -223,14 +224,14 @@ function createTaskItem(
         <div class="tasks__tag-wrap">
           ${createTaskActionButton(
             'tasks__tag-btn',
-            { icon: '🏷', text: 'Tag' },
+            { icon: iconeDepuisEmoji('🏷'), text: 'Tag' },
             `data-task-tag-toggle="${task.id}" aria-label="Choisir un tag" aria-expanded="${menuOpen ? 'true' : 'false'}" aria-haspopup="true"`
           )}
           ${createTagMenu(task.id, menuOpen)}
         </div>
         ${createTaskActionButton(
           `tasks__priority ${task.priority ? 'is-active' : ''}`,
-          { icon: '⭐', text: 'Priorité' },
+          { icon: iconeDepuisEmoji('⭐'), text: 'Priorité' },
           `data-task-priority="${task.id}" aria-label="${task.priority ? 'Retirer la priorité' : 'Marquer prioritaire'}"`
         )}
         ${createTaskActionButton(
@@ -338,7 +339,7 @@ function formatArchiveDateLabel(archivedDate) {
 
 function createArchivedTaskLine(task) {
   const badge = task.tagId ? renderTagBadge(task.tagId) : '';
-  const star = task.priority ? '<span aria-hidden="true">⭐ </span>' : '';
+  const star = task.priority ? `<span aria-hidden="true">${iconeDepuisEmoji('⭐')} </span>` : '';
   const done = task.completed ? ' ✓' : '';
   return `<li class="tasks__archive-line">${star}${badge}<span class="tasks__archive-line-text">${escapeHtml(task.text)}${done}</span></li>`;
 }
@@ -375,13 +376,13 @@ function createAmnestyBannerMarkup(pendingCount, visible) {
   return `
     <div class="tasks__amnesty-banner card${hiddenClass}" data-tasks-amnesty-banner role="region" aria-label="Amnistie des tâches" aria-hidden="${visible ? 'false' : 'true'}">
       <p class="tasks__amnesty-text">
-        La semaine a été chargée ? 🌿<br />
+        La semaine a été chargée ? ${iconeDepuisEmoji('🌿')}<br />
         Tu as ${escCount} ${taskWord} en attente.<br />
         Veux-tu archiver tout ça et repartir de zéro aujourd’hui ?
       </p>
       <div class="tasks__amnesty-actions">
         <button type="button" class="btn btn-primary tasks__amnesty-archive" data-tasks-amnesty-archive>
-          🗂 Archiver et repartir
+          ${iconeDepuisEmoji('🗂')} Archiver et repartir
         </button>
         <button type="button" class="tasks__amnesty-dismiss" data-tasks-amnesty-dismiss>
           Non, je garde tout
@@ -450,7 +451,7 @@ function createTasksView(
                 ${tagsToggleLabel}
               </button>
               <button type="button" class="tasks__amnesty-manual" data-tasks-amnesty-manual aria-label="Ouvrir l’amnistie des tâches">
-                🌿 Amnistie
+                ${iconeDepuisEmoji('🌿')} Amnistie
               </button>
             </div>
           </div>
@@ -525,7 +526,7 @@ function createDashboardPreview(tasks = []) {
       ${tasks
         .map((task) => {
           const badge = task.tagId ? renderTagBadge(task.tagId) : '';
-          const star = task.priority ? '<span class="tasks-widget__star" aria-hidden="true">⭐</span> ' : '';
+          const star = task.priority ? `<span class="tasks-widget__star" aria-hidden="true">${iconeDepuisEmoji('⭐')}</span> ` : '';
           return `<li class="tasks-widget__item">${star}${badge}<span class="tasks-widget__item-text">${escapeHtml(task.text)}</span></li>`;
         })
         .join('')}
