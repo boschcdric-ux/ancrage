@@ -1,7 +1,6 @@
 import './style.css';
 import { save, load } from '../../core/storage.js';
 import { navigate } from '../../core/router.js';
-import { iconeDepuisEmoji } from '../../core/icons.js';
 import { createNowView, createDashboardNowCompact } from './view.js';
 
 const MOOD_KEY = 'mood:entries';
@@ -20,34 +19,34 @@ const ENERGY_EMOJI = {
   5: '🚀'
 };
 
-const PAUSE_SLEEP = { key: 'pause:sleep', kind: 'pause', text: `Prépare-toi à dormir ${iconeDepuisEmoji('🌙')}` };
-const PAUSE_FORCED = { key: 'pause:forced', kind: 'pause', text: `Tu mérites une vraie pause ${iconeDepuisEmoji('☕')}` };
-const FALLBACK_IDEA = { key: 'pause:idea', kind: 'pause', text: `Rien d'urgent — capture une idée qui traîne ${iconeDepuisEmoji('⚡')}` };
-const FALLBACK_YOU = { key: 'pause:you', kind: 'pause', text: `Prends 5 minutes pour toi ${iconeDepuisEmoji('🌿')}` };
+const PAUSE_SLEEP = { key: 'pause:sleep', kind: 'pause', text: 'Prépare-toi à dormir 🌙' };
+const PAUSE_FORCED = { key: 'pause:forced', kind: 'pause', text: 'Tu mérites une vraie pause ☕' };
+const FALLBACK_IDEA = { key: 'pause:idea', kind: 'pause', text: 'Rien d\'urgent — capture une idée qui traîne ⚡' };
+const FALLBACK_YOU = { key: 'pause:you', kind: 'pause', text: 'Prends 5 minutes pour toi 🌿' };
 const PAUSE_LOW_LIGHT = {
   key: 'pause:lowlight',
   kind: 'pause',
-  text: `Ton énergie est basse — 5 min de lumière naturelle ${iconeDepuisEmoji('🌿')}`
+  text: 'Ton énergie est basse — 5 min de lumière naturelle 🌿'
 };
 
 const BREATHING_HINT = {
   key: 'breathing:coherence',
   kind: 'breathing',
-  text: `5 min de cohérence cardiaque ${iconeDepuisEmoji('🫁')}`,
+  text: '5 min de cohérence cardiaque 🫁',
   subtext: "Réduit l'impulsivité en quelques minutes"
 };
 
 const DEFAULT_SUGGESTION = {
   key: 'fallback:calme',
   kind: 'pause',
-  text: `Prends un moment pour toi ${iconeDepuisEmoji('🌿')}`,
+  text: 'Prends un moment pour toi 🌿',
   subtext: '',
   taskId: '',
   habitId: ''
 };
 
 const NOW_USER_ERROR_MESSAGE =
-  `Oups, quelque chose s'est passé. Ferme l'app et réouvre-la. ${iconeDepuisEmoji('🌱')}`;
+  "Oups, quelque chose s'est passé. Ferme l'app et réouvre-la. 🌱";
 
 function createNowUserErrorMarkup() {
   return `
@@ -164,7 +163,7 @@ function resolveDisplayText(item, energyLevel) {
   if (item.text) return item.text;
   if (item.kind === 'habit' && item.habit) {
     const h = item.habit;
-    const label = `${h.name} ${iconeDepuisEmoji(h.emoji)}`.trim();
+    const label = `${h.name} ${h.emoji}`.trim();
     if (energyLevel <= 2) {
       return `Petite victoire facile : ${label}`;
     }
@@ -173,11 +172,11 @@ function resolveDisplayText(item, energyLevel) {
   if (item.kind === 'task' && item.task) {
     const t = item.task;
     if (taskPomodoroVariant(t.id)) {
-      return `Lance un Pomodoro sur : ${t.text} ${iconeDepuisEmoji('📋')}`;
+      return `Lance un Pomodoro sur : ${t.text} 📋`;
     }
     return `Maintenant : ${t.text}`;
   }
-  return `Respire un coup — tu gères ${iconeDepuisEmoji('💜')}`;
+  return 'Respire un coup — tu gères 💜';
 }
 
 function resolveItem(item, energyLevel) {
@@ -384,7 +383,7 @@ function render() {
     const remainingTasks = readTasks().filter((t) => !t.completed).length;
 
     const metaParts = [];
-    if (energyEmoji) metaParts.push(iconeDepuisEmoji(energyEmoji));
+    if (energyEmoji) metaParts.push(energyEmoji);
     if (remainingTasks > 0) {
       metaParts.push(`${remainingTasks} tâche${remainingTasks > 1 ? 's' : ''} restante${remainingTasks > 1 ? 's' : ''}`);
     } else {
