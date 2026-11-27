@@ -349,3 +349,152 @@
     transition: none;
   }
 }
+
+/* ─── Paysage (bande décorative en tête de la carte du moment) ─── */
+.weather__current {
+  overflow: hidden;
+}
+
+.paysage {
+  --ciel-haut: #7fb4e8;
+  --ciel-bas: #d8ecfb;
+  --astre: #fff6c8;
+  --astre-halo: rgba(255, 246, 200, 0.5);
+  --nuage: rgba(255, 255, 255, 0.92);
+  --colline-1: #7aa27a;
+  --colline-2: #5d8a64;
+  --eau-haut: #a7d3ea;
+  --eau-bas: #7fb4d6;
+  position: relative;
+  height: 120px;
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) 0;
+  overflow: hidden;
+  background: linear-gradient(0deg, var(--ciel-bas) 0%, var(--ciel-haut) 100%);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.paysage--nuit {
+  --ciel-haut: #141a38;
+  --ciel-bas: #3a4678;
+  --astre: #eef0ff;
+  --astre-halo: rgba(220, 226, 255, 0.35);
+  --nuage: rgba(190, 198, 232, 0.55);
+  --colline-1: #2b3a4f;
+  --colline-2: #1f2c3d;
+  --eau-haut: #34476e;
+  --eau-bas: #26365a;
+}
+
+.paysage--couvert, .paysage--pluie, .paysage--orage, .paysage--brume, .paysage--neige {
+  --ciel-haut: #8d9aab;
+  --ciel-bas: #c6ced8;
+  --nuage: rgba(240, 243, 247, 0.95);
+  --colline-1: #6f8c78;
+  --colline-2: #55725f;
+  --eau-haut: #9fb6c6;
+  --eau-bas: #7c97aa;
+}
+
+.paysage--orage { --ciel-haut: #4d5568; --ciel-bas: #8b93a3; --nuage: rgba(205, 210, 222, 0.95); }
+.paysage--brume { --ciel-haut: #b4bcc4; --ciel-bas: #e1e5e8; }
+
+.paysage--nuit.paysage--couvert, .paysage--nuit.paysage--pluie, .paysage--nuit.paysage--orage,
+.paysage--nuit.paysage--brume, .paysage--nuit.paysage--neige {
+  --ciel-haut: #1a1f2e;
+  --ciel-bas: #444c62;
+  --nuage: rgba(150, 158, 184, 0.6);
+  --colline-1: #2a3646;
+  --colline-2: #1f2a38;
+  --eau-haut: #33415c;
+  --eau-bas: #26334a;
+}
+
+.paysage__astre {
+  position: absolute;
+  left: 22%;
+  bottom: 44%;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--astre);
+  box-shadow: 0 0 0 9px var(--astre-halo), 0 0 0 19px color-mix(in srgb, var(--astre-halo) 40%, transparent);
+}
+
+.paysage--nuit .paysage__astre {
+  box-shadow: inset -9px -3px 0 0 color-mix(in srgb, var(--ciel-bas) 85%, transparent), 0 0 0 10px var(--astre-halo);
+}
+
+.paysage--couvert .paysage__astre, .paysage--pluie .paysage__astre, .paysage--orage .paysage__astre,
+.paysage--brume .paysage__astre, .paysage--neige .paysage__astre { opacity: 0.35; }
+
+.paysage__nuage {
+  position: absolute;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--nuage);
+  opacity: 0;
+}
+
+.paysage__nuage::before {
+  content: "";
+  position: absolute;
+  left: 20%;
+  bottom: 6px;
+  width: 44%;
+  height: 150%;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.paysage__nuage--1 { top: 22%; left: 8%; width: 70px; }
+.paysage__nuage--2 { top: 38%; right: 10%; width: 90px; }
+.paysage__nuage--3 { top: 12%; right: 34%; width: 56px; }
+
+.paysage--voile .paysage__nuage--2 { opacity: 1; }
+.paysage--couvert .paysage__nuage, .paysage--pluie .paysage__nuage, .paysage--orage .paysage__nuage,
+.paysage--neige .paysage__nuage, .paysage--brume .paysage__nuage { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .paysage__nuage { animation: paysage-derive 26s ease-in-out infinite alternate; }
+  .paysage__nuage--2 { animation-duration: 34s; animation-direction: alternate-reverse; }
+  .paysage__nuage--3 { animation-duration: 40s; }
+  .paysage__goutte { animation: paysage-pluie 1.1s linear infinite; animation-delay: calc(var(--i) * -0.17s); }
+}
+
+@keyframes paysage-derive { to { transform: translateX(26px); } }
+@keyframes paysage-pluie { from { transform: translateY(-20px) rotate(12deg); opacity: 0; } 15% { opacity: 0.9; } to { transform: translateY(110px) rotate(12deg); opacity: 0; } }
+
+.paysage__goutte {
+  position: absolute;
+  top: 0;
+  left: calc(6% + var(--i) * 10.5%);
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(235, 244, 255, 0.85);
+  transform: translateY(40px) rotate(12deg);
+}
+
+.paysage__colline { position: absolute; bottom: 22%; border-radius: 50% 50% 0 0; }
+.paysage__colline--1 { left: -12%; width: 70%; height: 38%; background: var(--colline-1); }
+.paysage__colline--2 { right: -16%; width: 76%; height: 30%; background: var(--colline-2); }
+
+.paysage__eau {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: linear-gradient(180deg, var(--eau-haut), var(--eau-bas));
+}
+
+.paysage__eau i {
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--astre);
+  opacity: 0.5;
+}
+.paysage__eau i:nth-child(1) { top: 24%; left: 20%; width: 34px; }
+.paysage__eau i:nth-child(2) { top: 52%; left: 28%; width: 56px; }
+.paysage__eau i:nth-child(3) { top: 76%; left: 62%; width: 40px; }

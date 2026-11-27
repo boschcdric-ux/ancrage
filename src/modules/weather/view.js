@@ -1,4 +1,5 @@
 import { iconeDepuisEmoji } from '../../core/icons.js';
+import { paysageMeteo, estNuit } from './paysage.js';
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -133,6 +134,7 @@ function createCurrentCard(data) {
 
   return `
     <article class="weather__current card animate-slide-up">
+      ${paysageMeteo(data.emoji, { nuit: data.humidity != null && estNuit() })}
       <header class="weather__current-header">
         <div>
           <h2 class="weather__city">${escapeHtml(data.cityLabel)}</h2>
