@@ -10,3 +10,8 @@
   padding-right: var(--space-4);
   box-sizing: border-box;
 }
+
+/* Les modules sans marge haute (Courses…) respirent comme les autres. */
+#app[data-nav-layout="mobile-bar"] #app-module-content :is(.shopping, .weather) {
+  padding-top: var(--space-4);
+}
