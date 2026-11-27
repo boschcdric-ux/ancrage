@@ -1,6 +1,8 @@
 // main.js — Point d'entrée de l'application
 
 import './core/styles.css';
+import './style/fonts.css';
+import './style/palettes.css';
 import {
   syncFromPocketBase,
   getSyncIndicatorState,

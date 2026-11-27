@@ -1,0 +1,147 @@
+/* GÉNÉRÉ par scripts/genere-palettes.mjs depuis src/style/palettes/source.json — ne pas modifier à la main.
+   Palettes du Design Vault (MIT ; palettes dérivées de daisyUI, MIT, Copyright (c) 2020 Pouya Saadeghi).
+   Usage : <html data-palette="soie" data-theme="light|dark|warm"> ; sans data-palette, le thème par défaut d'Ancrage s'applique. */
+
+[data-palette="soie"] {
+  --font-family: "Jost", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+[data-palette="soie"][data-theme="light"] {
+  --bg-primary: #f3ede9;
+  --bg-secondary: #f7f5f3;
+  --bg-tertiary: #e2ddd9;
+  --bg-hover: #d3ceca;
+  --text-primary: #484441;
+  --text-secondary: #645f5c;
+  --text-muted: #817b78;
+  --accent: #1c1c29;
+  --accent-hover: #24232d;
+  --accent-soft: rgba(28, 28, 41, 0.12);
+  --text-on-accent: #ffffff;
+  --success: #4f753f;
+  --warning: #8c6303;
+  --danger: #c6343d;
+  --info: #1c1c29;
+  --border: #d4d2cf;
+  --shadow: 0 4px 24px rgba(72, 68, 65, 0.12);
+  --shadow-soft: 0 2px 12px rgba(72, 68, 65, 0.07);
+}
+
+[data-palette="soie"][data-theme="dark"],
+[data-palette="soie"][data-theme="warm"] {
+  --bg-primary: #1d1917;
+  --bg-secondary: #272220;
+  --bg-tertiary: #332c29;
+  --bg-hover: #463e3b;
+  --text-primary: #ece3dc;
+  --text-secondary: #b8aca3;
+  --text-muted: #7a716b;
+  --accent: #e9dccf;
+  --accent-hover: #eaddd1;
+  --accent-soft: rgba(233, 220, 207, 0.16);
+  --text-on-accent: #1c1c29;
+  --success: #9db787;
+  --warning: #e8c46a;
+  --danger: #f2988a;
+  --info: #e9dccf;
+  --border: #4a413c;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-palette="ardoise"] {
+  --font-family: "DM Sans", system-ui, sans-serif;
+  --font-display: "Sora", system-ui, sans-serif;
+}
+
+[data-palette="ardoise"][data-theme="light"] {
+  --bg-primary: #f2f4f6;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e3e8ed;
+  --bg-hover: #cfd5da;
+  --text-primary: #1c2733;
+  --text-secondary: #51606f;
+  --text-muted: #818c98;
+  --accent: #c2410c;
+  --accent-hover: #a43c13;
+  --accent-soft: rgba(194, 65, 12, 0.12);
+  --text-on-accent: #ffffff;
+  --success: #1f7a4d;
+  --warning: #8a5a00;
+  --danger: #b3261e;
+  --info: #c2410c;
+  --border: #cbd2d9;
+  --shadow: 0 4px 24px rgba(28, 39, 51, 0.12);
+  --shadow-soft: 0 2px 12px rgba(28, 39, 51, 0.07);
+}
+
+[data-palette="ardoise"][data-theme="dark"],
+[data-palette="ardoise"][data-theme="warm"] {
+  --bg-primary: #12181f;
+  --bg-secondary: #1a222b;
+  --bg-tertiary: #242f3a;
+  --bg-hover: #38424c;
+  --text-primary: #e7ecf1;
+  --text-secondary: #a3b0bd;
+  --text-muted: #69737e;
+  --accent: #fb8a55;
+  --accent-hover: #f79c71;
+  --accent-soft: rgba(251, 138, 85, 0.16);
+  --text-on-accent: #1a0e06;
+  --success: #6fd3a0;
+  --warning: #e8bd63;
+  --danger: #f4958d;
+  --info: #fb8a55;
+  --border: #364352;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+[data-palette="verre"] {
+  --font-family: "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+}
+
+[data-palette="verre"][data-theme="light"] {
+  --bg-primary: #e6edf9;
+  --bg-secondary: #f3f7fd;
+  --bg-tertiary: #d9e3f4;
+  --bg-hover: #c6d0e0;
+  --text-primary: #18212f;
+  --text-secondary: #46556e;
+  --text-muted: #768398;
+  --accent: #2a62e0;
+  --accent-hover: #2756c0;
+  --accent-soft: rgba(42, 98, 224, 0.12);
+  --text-on-accent: #ffffff;
+  --success: #1b7a4b;
+  --warning: #8a5a00;
+  --danger: #bf2a39;
+  --info: #2a62e0;
+  --border: #bfcce2;
+  --shadow: 0 4px 24px rgba(24, 33, 47, 0.12);
+  --shadow-soft: 0 2px 12px rgba(24, 33, 47, 0.07);
+}
+
+[data-palette="verre"][data-theme="dark"],
+[data-palette="verre"][data-theme="warm"] {
+  --bg-primary: #0c1424;
+  --bg-secondary: #16213a;
+  --bg-tertiary: #1e2c4a;
+  --bg-hover: #323f5c;
+  --text-primary: #e8eefc;
+  --text-secondary: #a9b6d1;
+  --text-muted: #6a758c;
+  --accent: #7aa7ff;
+  --accent-hover: #8eb4fe;
+  --accent-soft: rgba(122, 167, 255, 0.16);
+  --text-on-accent: #0b1224;
+  --success: #6fd4a0;
+  --warning: #f2c26b;
+  --danger: #ff8d98;
+  --info: #7aa7ff;
+  --border: #2c3b5e;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.3);
+}

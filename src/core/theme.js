@@ -2,6 +2,32 @@
 
 const THEMES = ['dark', 'light', 'warm'];
 const STORAGE_KEY = 'adhd-theme-override';
+const PALETTE_KEY = 'ancrage-palette';
+// Palettes du Design Vault (voir src/style/palettes.css) ; '' = thème par défaut d'Ancrage
+const PALETTES = ['', 'soie', 'ardoise', 'verre'];
+
+function getPalette() {
+  try {
+    const p = localStorage.getItem(PALETTE_KEY) || '';
+    return PALETTES.includes(p) ? p : '';
+  } catch {
+    return '';
+  }
+}
+
+function setPalette(palette) {
+  const p = PALETTES.includes(palette) ? palette : '';
+  try {
+    if (p) localStorage.setItem(PALETTE_KEY, p); else localStorage.removeItem(PALETTE_KEY);
+  } catch { /* stockage indisponible : la palette vaut pour la session */ }
+  applyPalette();
+}
+
+function applyPalette() {
+  const p = getPalette();
+  if (p) document.documentElement.setAttribute('data-palette', p);
+  else document.documentElement.removeAttribute('data-palette');
+}
 
 function getAutoTheme() {
   const hour = new Date().getHours();
@@ -59,9 +85,10 @@ function getThemeUiSelectionState() {
 }
 
 function initTheme() {
+  applyPalette();
   applyTheme(getActiveTheme());
   // Vérification toutes les minutes
   setInterval(() => applyTheme(getActiveTheme()), 60_000);
 }
 
-export { initTheme, setThemeOverride, getActiveTheme, removeThemeOverride, getThemeUiSelectionState, THEMES };
+export { getPalette, setPalette, PALETTES, initTheme, setThemeOverride, getActiveTheme, removeThemeOverride, getThemeUiSelectionState, THEMES };

@@ -1,7 +1,6 @@
 /* core/styles.css — Variables globales et styles de base */
 
-/* Import de la police */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* Polices : auto-hébergées, voir src/style/fonts.css */
 
 /* ===== THÈME SOMBRE (défaut) ===== */
 :root, [data-theme="dark"] {
