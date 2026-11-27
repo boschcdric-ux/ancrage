@@ -265,9 +265,9 @@ function createOnboardingView(onboardingPetKind) {
         <p class="habits__onboarding-lead">Des routines douces, sans punition. Pas de compteur qui repart à zéro.</p>
         <p class="habits__onboarding-question">Tu as un animal de compagnie ?</p>
         <div class="habits__onboarding-picks">
-          <button type="button" class="${pickClass('dog')}" data-onboarding-pick="dog">🐕 Chien</button>
-          <button type="button" class="${pickClass('cat')}" data-onboarding-pick="cat">🐱 Chat</button>
-          <button type="button" class="${pickClass('other')}" data-onboarding-pick="other">🐾 Autre</button>
+          <button type="button" class="${pickClass('dog')}" data-onboarding-pick="dog">${iconeDepuisEmoji('🐕')} Chien</button>
+          <button type="button" class="${pickClass('cat')}" data-onboarding-pick="cat">${iconeDepuisEmoji('🐱')} Chat</button>
+          <button type="button" class="${pickClass('other')}" data-onboarding-pick="other">${iconeDepuisEmoji('🐾')} Autre</button>
           <button type="button" class="${pickClass('none')}" data-onboarding-pick="none">Pas d'animal</button>
         </div>
         <div class="habits__onboarding-name ${showName ? '' : 'habits__onboarding-name--hidden'}">

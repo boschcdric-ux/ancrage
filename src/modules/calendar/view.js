@@ -1,4 +1,5 @@
 import { escapeHtml, formatInputDate, formatInputTime } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 const REMINDER_MINUTE_PRESETS = [0, 5, 10, 15, 30, 60, 120, 1440];
 
@@ -282,7 +283,7 @@ function createDayView(referenceDate, dayModel) {
     dayModel.events.length === 0
       ? `
     <div class="calendar-day__empty">
-      <p class="calendar-day__empty-text">Aucun événement ce jour 🌿</p>
+      <p class="calendar-day__empty-text">Aucun événement ce jour ${iconeDepuisEmoji('🌿')}</p>
       <button type="button" class="btn btn-primary calendar-day__empty-btn" data-day-empty-add="${escapeHtml(dayModel.dayYmd)}">
         Ajouter un événement
       </button>

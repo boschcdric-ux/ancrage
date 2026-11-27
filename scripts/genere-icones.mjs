@@ -13,6 +13,8 @@ const TABLE = {
   '🔐': 'lock-keyhole', '📋': 'clipboard-list', '💡': 'lightbulb', '☀️': 'sun', '🌙': 'moon', '🔥': 'flame',
   '🔄': 'refresh-cw', '🔴': 'cloud-off', '🟡': 'cloud-upload', '🟢': 'cloud-check', '🍽': 'utensils', '🍽️': 'utensils',
   '💾': 'save', '📂': 'folder-open', '🔔': 'bell', '📁': 'folder', '📌': 'pin', '✨': 'sparkles', '⭐': 'star',
+  '👤': 'user', '🐕': 'dog', '🐱': 'cat', '🐾': 'paw-print', '📍': 'map-pin', '🗑': 'trash-2', '🗑️': 'trash-2',
+  '✏️': 'pencil', '✏': 'pencil', '🖊️': 'pen', '🖊': 'pen', '🌿': 'leaf', '⏱': 'timer', '⏱️': 'timer', '🏖': 'tree-palm', '🏖️': 'tree-palm', '😴': 'moon-star',
 };
 const noms = [...new Set(Object.values(TABLE))].sort();
 const interieur = (nom) => {
@@ -41,7 +43,9 @@ export function icone(nom, { taille = 1.25, titre = '' } = {}) {
 /** Icône correspondant à un émoji de l'interface ; un émoji sans icône est rendu tel quel. */
 export function iconeDepuisEmoji(emoji, options) {
   const nom = EMOJI_VERS_ICONE[String(emoji || '').trim()];
-  return nom ? icone(nom, options) : (emoji || '');
+  if (nom) return icone(nom, options);
+  // Repli : l'emoji peut venir d'une saisie, on l'échappe pour l'insérer dans du HTML.
+  return String(emoji || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
 export function aUneIcone(emoji) {

@@ -92,11 +92,11 @@ function renderTodayBody(card) {
     ? '<p class="planning-overtime">⚡ Heure supplémentaire</p>'
     : '';
   const durationHtml = card.durationLabel
-    ? `<p class="planning-today-card__duration">⏱ ${escapeHtml(card.durationLabel)}</p>`
+    ? `<p class="planning-today-card__duration">${iconeDepuisEmoji('⏱')} ${escapeHtml(card.durationLabel)}</p>`
     : '';
 
   return `
-    <p class="planning-today-card__slots">📍 ${escapeHtml(card.slotsSummary)}</p>
+    <p class="planning-today-card__slots">${iconeDepuisEmoji('📍')} ${escapeHtml(card.slotsSummary)}</p>
     ${durationHtml}
     ${overtimeHtml}
   `;
@@ -139,7 +139,7 @@ export function createMainView(model) {
           ${renderTodayBody(card)}
         </div>
         <button type="button" class="btn btn-secondary planning-today-card__edit" data-planning-edit-day>
-          ✏ Modifier ce jour
+          ${iconeDepuisEmoji('✏')} Modifier ce jour
         </button>
       </article>
 
@@ -150,7 +150,7 @@ export function createMainView(model) {
 
       <footer class="planning-actions">
         <button type="button" class="btn btn-secondary planning-actions__btn" data-planning-toggle-holidays>
-          🏖 ${escapeHtml(holidaysLabel)}
+          ${iconeDepuisEmoji('🏖')} ${escapeHtml(holidaysLabel)}
         </button>
         <button type="button" class="btn btn-primary planning-actions__btn" data-planning-open-config>
           ${iconeDepuisEmoji('⚙')} Configurer
@@ -239,7 +239,7 @@ function renderHolidayPeriodRow(period, index) {
         data-planning-holiday-delete="${index}"
         aria-label="Supprimer cette période"
       >
-        🗑
+        ${iconeDepuisEmoji('🗑')}
       </button>
     </div>
   `;
@@ -366,7 +366,7 @@ export function createDayEditModal({ dateKey, dateLabel, schedule, slot2Open }) 
 
 export function createDashboardWidgetHtml({ state, slotsSummary, hasOvertime }) {
   if (state === 'off') {
-    return `<div class="planning-widget"><p class="planning-widget__line">😴 Repos aujourd'hui</p></div>`;
+    return `<div class="planning-widget"><p class="planning-widget__line">${iconeDepuisEmoji('😴')} Repos aujourd'hui</p></div>`;
   }
   if (state === 'unconfigured') {
     return `<div class="planning-widget"><p class="planning-widget__line">${iconeDepuisEmoji('⚙')} Configurer le planning</p></div>`;
@@ -374,7 +374,7 @@ export function createDashboardWidgetHtml({ state, slotsSummary, hasOvertime }) 
   const ot = hasOvertime ? '<p class="planning-widget__line planning-overtime">⚡ Heure sup</p>' : '';
   return `
     <div class="planning-widget">
-      <p class="planning-widget__line">📍 ${escapeHtml(slotsSummary || '')}</p>
+      <p class="planning-widget__line">${iconeDepuisEmoji('📍')} ${escapeHtml(slotsSummary || '')}</p>
       ${ot}
     </div>
   `;

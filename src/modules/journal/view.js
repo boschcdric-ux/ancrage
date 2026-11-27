@@ -211,7 +211,7 @@ function createEditorView(entry, isSaved = true, editorState = {}) {
           <button type="button" class="journal__tool-btn" data-journal-command="heading2" aria-label="Titre 2">H2</button>
           <button type="button" class="journal__tool-btn" data-journal-command="heading3" aria-label="Titre 3">H3</button>
           <span class="journal__toolbar-sep"></span>
-          <button type="button" class="journal__tool-btn" data-journal-command="highlight" aria-label="Surligner" title="Surligner">🖊️</button>
+          <button type="button" class="journal__tool-btn" data-journal-command="highlight" aria-label="Surligner" title="Surligner">${iconeDepuisEmoji('🖊️')}</button>
           <button type="button" class="journal__tool-btn journal__color-btn" data-journal-command="color-purple" aria-label="Texte violet" title="Violet">
             <span class="journal__color-dot" style="background:var(--accent)"></span>
           </button>
@@ -253,7 +253,7 @@ function createEditorView(entry, isSaved = true, editorState = {}) {
             data-journal-delete
             ${showDeleteButton ? '' : 'hidden'}
           >
-            🗑 Supprimer
+            ${iconeDepuisEmoji('🗑')} Supprimer
           </button>
         </div>
       </div>

@@ -601,7 +601,7 @@ const breathingModule = {
       title: 'Respiration',
       content: `
         <div class="breathing-dashboard card">
-          <p class="breathing-dashboard__text">Pas encore respiré aujourd'hui 🌿</p>
+          <p class="breathing-dashboard__text">Pas encore respiré aujourd'hui ${iconeDepuisEmoji('🌿')}</p>
           <button type="button" class="btn btn-primary breathing-dashboard__cta" data-dashboard-nav="breathing">Commencer</button>
         </div>
       `
