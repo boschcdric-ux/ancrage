@@ -63,6 +63,10 @@ for (const p of Object.keys(src)) {
   }
 }
 writeFileSync(SORTIE, css);
+// Pastilles d'aperçu pour le sélecteur de palette (réglages) : fond, carte, accent du thème clair
+const apercus = Object.fromEntries(Object.keys(src).map((p) => { const j = jetons(p, 'clair'); return [p, [j['--bg-primary'], j['--bg-secondary'], j['--accent']]]; }));
+writeFileSync(new URL('../src/style/palettes/apercus.js', import.meta.url),
+  `// GÉNÉRÉ par scripts/genere-palettes.mjs — ne pas modifier à la main.\nexport const APERCUS = ${JSON.stringify(apercus, null, 2)};\n`);
 if (process.argv.includes('--verif') || echecs) console.log(lignes.filter((l) => process.argv.includes('--verif') || l.startsWith('ÉCHEC')).join('\n'));
 console.log(echecs ? `\n${echecs} contraste(s) insuffisant(s).` : `OK : ${lignes.length} contrôles de contraste réussis, ${SORTIE.pathname.split('/').pop()} écrit.`);
 process.exit(echecs ? 1 : 0);

@@ -245,3 +245,17 @@
     transition: none;
   }
 }
+
+/* Palette : pastilles de couleur (fond, carte, accent) au lieu d'un émoji */
+.settings-palette__swatch {
+  display: inline-flex;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  width: 3rem;
+  height: 1.5rem;
+}
+
+.settings-palette__swatch span {
+  flex: 1;
+}

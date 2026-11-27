@@ -3,8 +3,11 @@ import { save, syncFromPocketBase } from '../../core/storage.js';
 import {
   setThemeOverride,
   removeThemeOverride,
-  getThemeUiSelectionState
+  getThemeUiSelectionState,
+  getPalette,
+  setPalette
 } from '../../core/theme.js';
+import { APERCUS } from '../../style/palettes/apercus.js';
 import { createSettingsMarkup } from './view.js';
 import {
   getDisabledModuleIdsSet,
@@ -62,6 +65,21 @@ const THEME_OPTIONS = [
   { id: 'warm', icon: '🔥', label: 'Chaud' },
   { id: 'auto', icon: '🔄', label: 'Automatique' }
 ];
+
+// Palettes proposées : '' = couleurs d'origine d'Ancrage ; les autres viennent du Design Vault (src/style/palettes.css)
+const PALETTE_OPTIONS = [
+  { id: '', label: 'Ancrage', swatch: ['#f5f5fa', '#ffffff', '#6c5ce7'] },
+  ...Object.entries(APERCUS).map(([id, swatch]) => ({
+    id,
+    label: id.charAt(0).toUpperCase() + id.slice(1),
+    swatch
+  }))
+];
+
+function buildPaletteOptions() {
+  const courante = getPalette();
+  return PALETTE_OPTIONS.map((o) => ({ ...o, active: o.id === courante }));
+}
 
 /** Ordre aligné sur main.js (sans le module settings). */
 const APP_MODULES_FOR_TOGGLES = [
@@ -322,7 +340,8 @@ function render() {
   rootContainer.innerHTML = createSettingsMarkup(
     buildModuleRows(),
     buildThemeOptions(),
-    getNotificationUiState()
+    getNotificationUiState(),
+    buildPaletteOptions()
   );
 }
 
@@ -366,6 +385,13 @@ function bindEvents() {
     const toggle = target.closest('[data-settings-toggle]');
     if (toggle instanceof HTMLButtonElement && toggle.dataset.settingsToggle) {
       handleModuleToggle(toggle.dataset.settingsToggle);
+      return;
+    }
+
+    const paletteBtn = target.closest('[data-settings-palette]');
+    if (paletteBtn instanceof HTMLButtonElement && paletteBtn.dataset.settingsPalette !== undefined) {
+      setPalette(paletteBtn.dataset.settingsPalette);
+      render();
       return;
     }
 
