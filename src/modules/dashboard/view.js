@@ -1,4 +1,5 @@
 import { escapeHtml, formatInputTime, truncate } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 function formatCurrentDate(date = new Date()) {
   return new Intl.DateTimeFormat('fr-FR', {
@@ -51,7 +52,7 @@ function createTaDaWidget(tadaData) {
   return `
     <article class="card dashboard__card dashboard__card--tada animate-slide-up" aria-live="polite">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title dashboard__tada-title">Ta-Da ! 🎉</h2>
+        <h2 class="dashboard__card-title dashboard__tada-title">Ta-Da ! ${iconeDepuisEmoji('🎉')}</h2>
       </header>
       ${
         hasItems
@@ -75,7 +76,7 @@ function createTasksWidget(tasksData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">✅ Tâches</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('✅')} Tâches</h2>
       </header>
       <div class="dashboard__progress">
         <div class="dashboard__progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${ratio}">
@@ -102,7 +103,7 @@ function createMemoWidget(memoData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">🗒️ Mémo</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('🗒️')} Mémo</h2>
       </header>
       ${
         hasCards
@@ -129,7 +130,7 @@ function createPomodoroWidget(pomodoroData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">🍅 Pomodoro</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('🍅')} Pomodoro</h2>
       </header>
       <p class="${statusClassName}" data-dashboard-pomodoro-status>
         ${hasActiveSession ? escapeHtml(activeLabel) : 'Aucune session active'}
@@ -154,7 +155,7 @@ function createCaptureWidget(captureData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">⚡ Capture</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('⚡')} Capture</h2>
       </header>
       ${
         hasCaptures
@@ -189,7 +190,7 @@ function createWeatherWidget(weatherData) {
   return `
     <article class="card dashboard__card dashboard__card--weather animate-fade-in" aria-live="polite">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">🌤 Météo</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('🌤')} Météo</h2>
       </header>
       ${
         hasWeatherLine
@@ -210,7 +211,7 @@ function createMoodWidget(moodData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">🙂 Humeur</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('🙂')} Humeur</h2>
       </header>
       ${
         hasContent
@@ -231,7 +232,7 @@ function createHabitsWidget(habitsData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">🌱 Habitudes</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('🌱')} Habitudes</h2>
       </header>
       ${
         hasContent
@@ -253,7 +254,7 @@ function createMedicationsWidget(medicationsData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">💊 Médicaments</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('💊')} Médicaments</h2>
       </header>
       ${medicationsData.content}
       <button type="button" class="btn dashboard__link" data-dashboard-nav="medications">Voir les médicaments</button>
@@ -266,7 +267,7 @@ function createCalendarDashboardWidget(calendarData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">📅 Calendrier</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('📅')} Calendrier</h2>
       </header>
       ${
         hasContent
@@ -287,7 +288,7 @@ function createJournalWidget(journalData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">📔 Journal</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('📔')} Journal</h2>
       </header>
       ${
         hasContent
@@ -308,7 +309,7 @@ function createRecipesDashboardWidget(recipesData) {
   return `
     <article class="card dashboard__card animate-fade-in">
       <header class="dashboard__card-head">
-        <h2 class="dashboard__card-title">📖 Recettes</h2>
+        <h2 class="dashboard__card-title">${iconeDepuisEmoji('📖')} Recettes</h2>
       </header>
       ${
         hasContent
@@ -365,7 +366,7 @@ function createDashboardView(date = new Date(), widgetsData, options = {}) {
             aria-label="Personnaliser l'accueil"
             aria-expanded="${isCustomizationOpen ? 'true' : 'false'}"
           >
-            <span aria-hidden="true">⚙️</span>
+            <span aria-hidden="true">${iconeDepuisEmoji('⚙️')}</span>
           </button>
         </div>
       </header>
