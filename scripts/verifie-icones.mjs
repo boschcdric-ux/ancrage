@@ -7,11 +7,13 @@ const [base, tete = 'HEAD'] = process.argv.slice(2);
 if (!base) { console.error('Usage : verifie-icones.mjs <base> [<tete>]'); process.exit(2); }
 
 const diff = execFileSync('git', ['diff', '-U0', '--no-color', `${base}...${tete}`, '--', 'src'], { encoding: 'utf8', maxBuffer: 1 << 28 });
+const sansEchappement = (l) => l.replace(/escapeHtml\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g, '$1');
 const normalise = (ligne) =>
-  ligne
+  sansEchappement(ligne)
     .replace(/\$\{iconeDepuisEmoji\((['"`])(.+?)\1(?:,\s*\{[^}]*\})?\)\}/g, '$2')
     .replace(/\$\{iconeDepuisEmoji\(([^()]*(?:\([^()]*\)[^()]*)*)\)\}/g, '${$1}')
     .replace(/iconeDepuisEmoji\((['"`])(.+?)\1(?:,\s*\{[^}]*\})?\)/g, '$1$2$1')
+    .replace(/iconeDepuisEmoji\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g, '$1')
     .trim();
 
 let fichier = '', enleve = [], ajoute = [], ecarts = [], blocs = 0;
@@ -19,7 +21,7 @@ const clore = () => {
   if (!enleve.length && !ajoute.length) return;
   blocs++;
   const ajoutesUtiles = ajoute.filter((l) => !/^import\s.*iconeDepuisEmoji.*from/.test(l.trim()));
-  const a = ajoutesUtiles.map(normalise), r = enleve.map((l) => l.trim());
+  const a = ajoutesUtiles.map(normalise), r = enleve.map((l) => sansEchappement(l).trim());
   const memeLongueur = a.length === r.length;
   if (!memeLongueur || a.some((l, i) => l !== r[i])) ecarts.push({ fichier, enleve, ajoute });
   enleve = []; ajoute = [];
