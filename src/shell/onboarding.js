@@ -1,5 +1,5 @@
-import { load, save, generateUUID } from '../core/storage.js';
 import { persistDisabledModuleIds } from './nav-modules.js';
+import { icone } from '../core/icons.js';
 
 const ONBOARDING_DONE_KEY = 'adhd-app:onboarding:done';
 const PROFILE_DONE_KEY = 'adhd-app:profile:done';
@@ -32,50 +32,17 @@ const ALWAYS_ACTIVE_MODULE_IDS = new Set(['now', 'dashboard', 'settings', 'captu
 /** Modules accessibles dans les Réglages mais jamais activés automatiquement par l'onboarding. */
 const OPT_IN_ONLY_MODULE_IDS = new Set(['planning-boulot']);
 
-const PROFILE_Q1 = [
-  {
-    id: 'overwhelmed',
-    emoji: '🌊',
-    label: 'Surchargé(e) ou anxieux(se)',
-    modules: ['breathing', 'mood', 'now']
-  },
-  {
-    id: 'scattered',
-    emoji: '😶',
-    label: 'Un peu dispersé(e)',
-    modules: ['now', 'tasks', 'capture']
-  },
-  {
-    id: 'good',
-    emoji: '✨',
-    label: 'Plutôt bien',
-    modules: ['now', 'tasks', 'habits']
-  }
-];
-
-const PROFILE_Q2 = [
-  { id: 'finish', emoji: '✅', label: 'Finir ce que je commence', modules: ['tasks', 'pomodoro'] },
-  { id: 'appointments', emoji: '🗓️', label: 'Ne pas oublier les RDV', modules: ['calendar'] },
-  { id: 'ideas', emoji: '💭', label: 'Garder mes idées quelque part', modules: ['capture', 'memo'] },
-  { id: 'money', emoji: '💸', label: 'Gérer mon argent', modules: ['budget', 'shopping'] },
-  { id: 'emotions', emoji: '😊', label: 'Comprendre mes émotions', modules: ['mood', 'journal'] },
-  { id: 'nothing', emoji: '📍', label: 'Rien de particulier', modules: [], exclusive: true }
-];
-
-const PROFILE_Q3 = [
-  { id: 'routines', emoji: '🌱', label: 'Mettre en place des routines', modules: ['habits'] },
-  { id: 'meds', emoji: '💊', label: 'Me rappeler mes médicaments', modules: ['medications'] },
-  { id: 'food', emoji: '🍳', label: 'Décider quoi manger', modules: ['recipes'] },
-  { id: 'weather', emoji: '🌤️', label: 'Voir la météo du jour', modules: ['weather'] },
-  { id: 'time', emoji: '🍅', label: 'Mieux gérer mon temps', modules: ['pomodoro'] },
-  { id: 'later', emoji: '➡️', label: 'Pas pour l\'instant', modules: [], exclusive: true }
+/** Un seul écran, une seule question : ce qui t'aiderait. Aucun choix = tous les modules. */
+const BESOINS = [
+  { id: 'finish', icone: 'circle-check', label: 'Finir ce que je commence', modules: ['tasks', 'pomodoro'] },
+  { id: 'appointments', icone: 'calendar', label: 'Ne pas oublier les RDV', modules: ['calendar'] },
+  { id: 'ideas', icone: 'lightbulb', label: 'Garder mes idées', modules: ['capture', 'memo'] },
+  { id: 'money', icone: 'wallet', label: 'Gérer mon argent', modules: ['budget', 'shopping'] },
+  { id: 'emotions', icone: 'smile', label: 'Comprendre mes émotions', modules: ['mood', 'journal', 'breathing'] },
+  { id: 'routines', icone: 'sprout', label: 'Routines et médicaments', modules: ['habits', 'medications'] }
 ];
 
 let onboardingStyleElement = null;
-
-function isProfileDone() {
-  return localStorage.getItem(PROFILE_DONE_KEY) !== null;
-}
 
 function markProfileDone() {
   localStorage.setItem(PROFILE_DONE_KEY, 'true');
@@ -89,22 +56,12 @@ function markOnboardingDone() {
   localStorage.setItem(ONBOARDING_DONE_KEY, 'true');
 }
 
-function computeActiveModules(q1Id, q2Ids, q3Ids) {
+function computeActiveModules(besoinIds) {
   const active = new Set(ALWAYS_ACTIVE_MODULE_IDS);
-
-  const q1 = PROFILE_Q1.find((o) => o.id === q1Id);
-  if (q1) q1.modules.forEach((id) => active.add(id));
-
-  for (const id of q2Ids) {
-    const opt = PROFILE_Q2.find((o) => o.id === id);
-    if (opt) opt.modules.forEach((mid) => active.add(mid));
+  for (const id of besoinIds) {
+    const besoin = BESOINS.find((o) => o.id === id);
+    if (besoin) besoin.modules.forEach((mid) => active.add(mid));
   }
-
-  for (const id of q3Ids) {
-    const opt = PROFILE_Q3.find((o) => o.id === id);
-    if (opt) opt.modules.forEach((mid) => active.add(mid));
-  }
-
   return active;
 }
 
@@ -117,20 +74,6 @@ function applyModuleProfile(activeSet) {
 function applyAllModulesActive() {
   persistDisabledModuleIds(OPT_IN_ONLY_MODULE_IDS);
   markProfileDone();
-}
-
-function appendOnboardingCapture(text) {
-  const raw = load('capture:items', []);
-  const items = Array.isArray(raw) ? raw : [];
-  const trimmed = String(text).trim();
-  if (!trimmed) return;
-  items.unshift({
-    id: generateUUID(),
-    text: trimmed,
-    createdAt: Date.now(),
-    tagId: null
-  });
-  save('capture:items', items.slice(0, 100));
 }
 
 function injectOnboardingStyles() {
@@ -306,6 +249,12 @@ function injectOnboardingStyles() {
 
     .app-onboarding__choice-label {
       flex: 1;
+    }
+
+    .app-onboarding__choice-check {
+      flex-shrink: 0;
+      width: 1.25rem;
+      color: var(--accent);
     }
 
     .app-onboarding__footer {
@@ -501,450 +450,78 @@ function injectOnboardingStyles() {
   document.head.appendChild(onboardingStyleElement);
 }
 
-function renderProfileDots(questionStep) {
-  return [1, 2, 3]
-    .map(
-      (i) =>
-        `<span class="app-onboarding__dot ${i === questionStep ? 'is-active' : ''}" aria-hidden="true">${
-          i <= questionStep ? '●' : '○'
-        }</span>`
-    )
-    .join('');
-}
-
-function toggleProfileMultiChoice(answers, choiceId, options) {
-  const opt = options.find((o) => o.id === choiceId);
-  if (!opt) return;
-
-  if (answers.has(choiceId)) {
-    answers.delete(choiceId);
-    return;
-  }
-
-  if (opt.exclusive) {
-    answers.clear();
-    answers.add(choiceId);
-    return;
-  }
-
-  for (const o of options) {
-    if (o.exclusive) answers.delete(o.id);
-  }
-  answers.add(choiceId);
-}
-
-function renderProfileChoices(options, selectedIds, multi) {
+function renderBesoins(selection) {
   return `
-    <ul class="app-onboarding__choices" role="${multi ? 'group' : 'radiogroup'}">
-      ${options
-        .map((opt) => {
-          const selected = multi ? selectedIds.has(opt.id) : selectedIds === opt.id;
-          return `
-            <li>
-              <button
-                type="button"
-                class="app-onboarding__choice ${selected ? 'is-selected' : ''}"
-                data-profile-choice="${opt.id}"
-                ${opt.exclusive ? 'data-profile-exclusive="true"' : ''}
-                ${multi ? '' : `role="radio" aria-checked="${selected ? 'true' : 'false'}"`}
-              >
-                <span class="app-onboarding__choice-emoji" aria-hidden="true">${opt.emoji}</span>
-                <span class="app-onboarding__choice-label">${opt.label}</span>
-              </button>
-            </li>
-          `;
-        })
-        .join('')}
+    <ul class="app-onboarding__choices" role="group" aria-label="Ce qui t'aiderait">
+      ${BESOINS.map((o) => {
+        const choisi = selection.has(o.id);
+        return `
+          <li>
+            <button type="button" class="app-onboarding__choice ${choisi ? 'is-selected' : ''}"
+              data-onboarding-besoin="${o.id}" aria-pressed="${choisi ? 'true' : 'false'}">
+              <span class="app-onboarding__choice-emoji" aria-hidden="true">${icone(o.icone, { taille: 1.4 })}</span>
+              <span class="app-onboarding__choice-label">${o.label}</span>
+              <span class="app-onboarding__choice-check" aria-hidden="true">${choisi ? icone('circle-check', { taille: 1.25 }) : ''}</span>
+            </button>
+          </li>`;
+      }).join('')}
     </ul>
   `;
 }
 
-function mountProfileQuestionnaire(onComplete) {
+function mountOnboarding(onComplete) {
   const app = document.getElementById('app');
   if (!app) return;
   injectOnboardingStyles();
 
-  let step = 0;
-  let q1Answer = null;
-  const q2Answers = new Set();
-  const q3Answers = new Set();
-
-  const profileAbort = new AbortController();
-
-  const finishProfile = (useAllModules) => {
-    if (useAllModules) {
-      applyAllModulesActive();
-    } else {
-      applyModuleProfile(computeActiveModules(q1Answer, q2Answers, q3Answers));
-    }
-    profileAbort.abort();
-    onComplete();
-  };
-
-  const syncFooter = () => {
-    const nextBtn = app.querySelector('[data-profile-next]');
-    const skipBtn = app.querySelector('[data-profile-skip]');
-    const footer = app.querySelector('[data-profile-footer]');
-
-    if (footer instanceof HTMLElement) {
-      footer.hidden = false;
-    }
-
-    if (nextBtn instanceof HTMLButtonElement) {
-      nextBtn.hidden = step === 0;
-      if (step === 1) {
-        nextBtn.disabled = !q1Answer;
-      } else {
-        nextBtn.disabled = false;
-      }
-    }
-
-    if (skipBtn instanceof HTMLButtonElement) {
-      skipBtn.hidden = false;
-    }
-  };
-
-  const renderProfilePanel = () => {
-    const panel = app.querySelector('[data-onboarding-panel]');
-    const dots = app.querySelector('[data-onboarding-dots]');
-    if (!(panel instanceof HTMLElement)) return;
-
-    panel.classList.remove('app-onboarding__panel--slide');
-    void panel.offsetWidth;
-
-    let inner = '';
-    if (step === 0) {
-      inner = `
-        <h2 class="app-onboarding__title">Bienvenue sur Ancrage ⚓</h2>
-        <p class="app-onboarding__subtitle">L'app qui s'adapte à ton cerveau,
-pas l'inverse.
-3 questions pour configurer ton espace
-personnel. Tu pourras tout modifier
-dans les réglages.</p>
-        <button type="button" class="app-onboarding__btn-primary" data-profile-welcome-start>
-          Commencer →
-        </button>
-      `;
-      if (dots) dots.innerHTML = '';
-    } else if (step === 1) {
-      inner = `
-        <h2 class="app-onboarding__title">Comment tu te sens en ce moment ?</h2>
-        ${renderProfileChoices(PROFILE_Q1, q1Answer, false)}
-      `;
-      if (dots) dots.innerHTML = renderProfileDots(1);
-    } else if (step === 2) {
-      inner = `
-        <h2 class="app-onboarding__title">Qu'est-ce qui te complique la vie en ce moment ?</h2>
-        <p class="app-onboarding__hint">Tu peux en choisir plusieurs.</p>
-        ${renderProfileChoices(PROFILE_Q2, q2Answers, true)}
-      `;
-      if (dots) dots.innerHTML = renderProfileDots(2);
-    } else {
-      inner = `
-        <h2 class="app-onboarding__title">Est-ce que tu aimerais de l'aide avec ces choses ?</h2>
-        <p class="app-onboarding__hint">Tu peux en choisir plusieurs.</p>
-        ${renderProfileChoices(PROFILE_Q3, q3Answers, true)}
-      `;
-      if (dots) dots.innerHTML = renderProfileDots(3);
-    }
-
-    panel.innerHTML = inner;
-    panel.classList.add('app-onboarding__panel--slide');
-    syncFooter();
-  };
+  const selection = new Set();
+  const abort = new AbortController();
 
   app.innerHTML = `
-    <div class="app-onboarding" data-app-onboarding role="dialog" aria-modal="true" aria-labelledby="onboarding-step-title">
-      <div class="app-onboarding__brand">Ancrage ⚓</div>
+    <div class="app-onboarding" data-app-onboarding role="dialog" aria-modal="true" aria-labelledby="onboarding-titre">
+      <div class="app-onboarding__brand">Ancrage</div>
       <div class="app-onboarding__body">
-        <div class="app-onboarding__panel" data-onboarding-panel id="onboarding-step-title"></div>
-      </div>
-      <div class="app-onboarding__footer" data-profile-footer>
-        <button type="button" class="app-onboarding__btn-primary" data-profile-next disabled>
-          Suivant →
-        </button>
-        <button type="button" class="app-onboarding__btn-skip" data-profile-skip>
-          Passer →
-        </button>
-      </div>
-      <div class="app-onboarding__dots" data-onboarding-dots role="status" aria-live="polite" aria-label="Question"></div>
-    </div>
-  `;
-
-  renderProfilePanel();
-
-  app.addEventListener(
-    'click',
-    (event) => {
-      const t = event.target;
-      if (!(t instanceof HTMLElement)) return;
-
-      const welcomeStart = t.closest('[data-profile-welcome-start]');
-      if (welcomeStart instanceof HTMLButtonElement) {
-        step = 1;
-        renderProfilePanel();
-        return;
-      }
-
-      const choiceBtn = t.closest('[data-profile-choice]');
-      if (choiceBtn instanceof HTMLButtonElement) {
-        const choiceId = choiceBtn.dataset.profileChoice;
-        if (!choiceId) return;
-        if (step === 1) {
-          q1Answer = choiceId;
-        } else if (step === 2) {
-          toggleProfileMultiChoice(q2Answers, choiceId, PROFILE_Q2);
-        } else if (step === 3) {
-          toggleProfileMultiChoice(q3Answers, choiceId, PROFILE_Q3);
-        }
-        renderProfilePanel();
-        return;
-      }
-
-      const nextBtn = t.closest('[data-profile-next]');
-      if (nextBtn instanceof HTMLButtonElement && !nextBtn.disabled) {
-        if (step === 1) {
-          step = 2;
-          renderProfilePanel();
-          return;
-        }
-        if (step === 2) {
-          step = 3;
-          renderProfilePanel();
-          return;
-        }
-        if (step === 3) {
-          finishProfile(false);
-        }
-        return;
-      }
-
-      const skipBtn = t.closest('[data-profile-skip]');
-      if (skipBtn instanceof HTMLButtonElement) {
-        finishProfile(true);
-      }
-    },
-    { signal: profileAbort.signal }
-  );
-}
-
-function mountCaptureOnboarding(onComplete) {
-  const app = document.getElementById('app');
-  if (!app) return;
-  injectOnboardingStyles();
-
-  let step = 0;
-  let touchStartX = null;
-
-  const dotsHtml = () =>
-    [0, 1, 2]
-      .map(
-        (i) =>
-          `<span class="app-onboarding__dot ${i === step ? 'is-active' : ''}" aria-hidden="true">${
-            i === step ? '●' : '○'
-          }</span>`
-      )
-      .join('');
-
-  const renderPanel = () => {
-    const panel = app.querySelector('[data-onboarding-panel]');
-    const dots = app.querySelector('[data-onboarding-dots]');
-    if (!(panel instanceof HTMLElement)) return;
-
-    panel.classList.remove('animate-fade-in', 'app-onboarding__panel--slide');
-    void panel.offsetWidth;
-
-    let inner = '';
-    if (step === 0) {
-      inner = `
-        <h2 class="app-onboarding__title">Ton cerveau va trop vite ?</h2>
-        <p class="app-onboarding__subtitle">Commence par vider ce qui te prend la tête, là, maintenant.</p>
-        <label class="visually-hidden" for="app-onboarding-input">Saisie libre</label>
-        <textarea
-          id="app-onboarding-input"
-          class="app-onboarding__field"
-          data-onboarding-input
-          rows="5"
-          placeholder="Écris n'importe quoi — une inquiétude, une idée, quelque chose à faire..."
-        ></textarea>
-        <button type="button" class="app-onboarding__btn-primary" data-onboarding-primary>
-          C'est noté →
-        </button>
-        <button type="button" class="app-onboarding__btn-skip" data-onboarding-skip hidden>
-          Passer →
-        </button>
-      `;
-    } else if (step === 1) {
-      inner = `
-        <h2 class="app-onboarding__title">Ici, on ne culpabilise pas.</h2>
-        <ul class="app-onboarding__list" role="list">
-          <li class="app-onboarding__list-item">
-            <span class="app-onboarding__list-icon" aria-hidden="true">✓</span>
-            <span>Pas de notifications anxiogènes</span>
-          </li>
-          <li class="app-onboarding__list-item">
-            <span class="app-onboarding__list-icon" aria-hidden="true">✓</span>
-            <span>Pas de compteur à maintenir à tout prix</span>
-          </li>
-          <li class="app-onboarding__list-item">
-            <span class="app-onboarding__list-icon" aria-hidden="true">✓</span>
-            <span>Tu fais ce que tu peux, quand tu peux</span>
-          </li>
-          <li class="app-onboarding__list-item">
-            <span class="app-onboarding__list-icon" aria-hidden="true">✓</span>
-            <span>Le but est d'avancer, pas d'être parfait</span>
-          </li>
-        </ul>
-        <button type="button" class="app-onboarding__btn-primary" data-onboarding-primary>
-          Ça me va →
-        </button>
-      `;
-    } else {
-      inner = `
-        <h2 class="app-onboarding__title">Une seule boussole.</h2>
-        <p class="app-onboarding__subtitle">Quand tu es perdu, une chose à faire.</p>
-        <div class="app-onboarding__preview-wrap">
-          <button type="button" class="app-onboarding__now-preview" data-onboarding-now-preview aria-label="Aperçu du bouton Que faire ?">
-            <span class="app-onboarding__now-preview-icon" aria-hidden="true">🧭</span>
-            <span class="app-onboarding__now-preview-label">Que faire ?</span>
-          </button>
+        <div class="app-onboarding__panel animate-fade-in">
+          <h2 class="app-onboarding__title" id="onboarding-titre">Qu'est-ce qui t'aiderait ?</h2>
+          <p class="app-onboarding__hint">Choisis ce que tu veux. Le reste reste dans les réglages.</p>
+          <div data-onboarding-besoins>${renderBesoins(selection)}</div>
         </div>
-        <p class="app-onboarding__hint">
-          Ancrage regarde ton énergie et tes tâches pour te proposer UNE action. Pas de liste.
-          Pas de choix. Juste : quoi faire maintenant.
-        </p>
-        <button type="button" class="app-onboarding__btn-primary" data-onboarding-primary>
-          Commencer →
-        </button>
-      `;
-    }
-
-    panel.innerHTML = inner;
-    panel.classList.add('animate-fade-in');
-
-    if (dots) {
-      dots.innerHTML = dotsHtml();
-    }
-
-    if (step === 0) {
-      const input = app.querySelector('[data-onboarding-input]');
-      const skip = app.querySelector('[data-onboarding-skip]');
-      const syncSkip = () => {
-        if (!(input instanceof HTMLTextAreaElement) || !(skip instanceof HTMLButtonElement)) return;
-        const empty = input.value.trim() === '';
-        skip.hidden = !empty;
-      };
-      syncSkip();
-      input?.addEventListener('input', syncSkip);
-    }
-  };
-
-  app.innerHTML = `
-    <div class="app-onboarding" data-app-onboarding role="dialog" aria-modal="true" aria-labelledby="onboarding-step-title">
-      <div class="app-onboarding__brand">Ancrage ⚓</div>
-      <div class="app-onboarding__body" data-onboarding-swipe-zone>
-        <div class="app-onboarding__panel" data-onboarding-panel id="onboarding-step-title"></div>
       </div>
-      <div class="app-onboarding__dots" data-onboarding-dots role="status" aria-live="polite" aria-label="Étape"></div>
+      <div class="app-onboarding__footer">
+        <button type="button" class="app-onboarding__btn-primary" data-onboarding-commencer>Commencer</button>
+      </div>
     </div>
   `;
 
-  renderPanel();
-
-  function goNext() {
-    if (step >= 2) return;
-    step += 1;
-    renderPanel();
-  }
-
-  const onboardingAbort = new AbortController();
-
-  function finish() {
+  const finir = () => {
+    if (selection.size === 0) applyAllModulesActive();
+    else applyModuleProfile(computeActiveModules(selection));
     markOnboardingDone();
-    onboardingAbort.abort();
+    abort.abort();
     history.replaceState({}, '', '#now');
     onComplete();
-  }
-
-  const swipeZone = app.querySelector('[data-onboarding-swipe-zone]');
-
-  const onTouchStart = (e) => {
-    if (!e.changedTouches?.[0]) return;
-    touchStartX = e.changedTouches[0].clientX;
   };
-
-  const onTouchEnd = (e) => {
-    if (touchStartX == null || !e.changedTouches?.[0]) return;
-    const dx = touchStartX - e.changedTouches[0].clientX;
-    touchStartX = null;
-    if (dx > 56) {
-      if (step === 0) {
-        const input = app.querySelector('[data-onboarding-input]');
-        const text = input instanceof HTMLTextAreaElement ? input.value : '';
-        if (text.trim()) appendOnboardingCapture(text);
-      }
-      if (step < 2) goNext();
-      else finish();
-    }
-  };
-
-  swipeZone?.addEventListener('touchstart', onTouchStart, {
-    passive: true,
-    signal: onboardingAbort.signal
-  });
-  swipeZone?.addEventListener('touchend', onTouchEnd, {
-    passive: true,
-    signal: onboardingAbort.signal
-  });
 
   app.addEventListener(
     'click',
     (event) => {
       const t = event.target;
-      if (!(t instanceof HTMLElement)) return;
-      const previewBtn = t.closest('[data-onboarding-now-preview]');
-      if (previewBtn instanceof HTMLButtonElement && step === 2) {
-        previewBtn.classList.remove('animate-scale-in');
-        void previewBtn.offsetWidth;
-        previewBtn.classList.add('animate-scale-in');
+      if (!(t instanceof Element)) return;
+      const besoin = t.closest('[data-onboarding-besoin]');
+      if (besoin instanceof HTMLButtonElement) {
+        const id = besoin.dataset.onboardingBesoin;
+        if (!id) return;
+        if (selection.has(id)) selection.delete(id);
+        else selection.add(id);
+        const zone = app.querySelector('[data-onboarding-besoins]');
+        if (zone) zone.innerHTML = renderBesoins(selection);
+        app.querySelector(`[data-onboarding-besoin="${id}"]`)?.focus();
         return;
       }
-
-      const primary = t.closest('[data-onboarding-primary]');
-      const skip = t.closest('[data-onboarding-skip]');
-
-      if (primary instanceof HTMLButtonElement) {
-        if (step === 0) {
-          const input = app.querySelector('[data-onboarding-input]');
-          const text = input instanceof HTMLTextAreaElement ? input.value : '';
-          if (text.trim()) appendOnboardingCapture(text);
-          goNext();
-          return;
-        }
-        if (step === 1) {
-          goNext();
-          return;
-        }
-        finish();
-        return;
-      }
-
-      if (skip instanceof HTMLButtonElement && step === 0) {
-        goNext();
-      }
+      if (t.closest('[data-onboarding-commencer]')) finir();
     },
-    { signal: onboardingAbort.signal }
+    { signal: abort.signal }
   );
-}
-
-function mountOnboarding(onComplete) {
-  if (isProfileDone()) {
-    mountCaptureOnboarding(onComplete);
-    return;
-  }
-  mountProfileQuestionnaire(() => {
-    mountCaptureOnboarding(onComplete);
-  });
 }
 
 export { isOnboardingDone, mountOnboarding };
