@@ -1,6 +1,7 @@
 import './style.css';
 import { createDashboardView, formatCurrentDate, formatCurrentTime } from './view.js';
 import { escapeHtml } from '../../core/format.js';
+import { iconeDepuisEmoji } from '../../core/icons.js';
 import { navigate } from '../../core/router.js';
 import { load, save } from '../../core/storage.js';
 import { getDisabledModuleIdsSet } from '../../shell/nav-modules.js';
@@ -317,7 +318,7 @@ function buildWidgetList() {
           data-dashboard-widget-id="${widget.id}"
           ${widget.visible ? 'checked' : ''}
         />
-        <span class="dashboard-customize-check-label">${widget.icon} ${escapeHtml(widget.label)}</span>
+        <span class="dashboard-customize-check-label">${iconeDepuisEmoji(widget.icon)} ${escapeHtml(widget.label)}</span>
       </label>
     </li>`
     )

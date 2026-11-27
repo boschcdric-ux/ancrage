@@ -1,3 +1,4 @@
+import { iconeDepuisEmoji } from '../core/icons.js';
 let navigationConfig = null;
 
 let lastRenderedMobileNav = null;
@@ -24,7 +25,7 @@ function renderDesktopNavigation(activeModuleId) {
             aria-pressed="${isActive}"
             aria-current="${isActive ? 'page' : 'false'}"
           >
-            <span class="module-nav__icon" aria-hidden="true">${module.icon || '•'}</span>
+            <span class="module-nav__icon" aria-hidden="true">${iconeDepuisEmoji(module.icon) || '•'}</span>
             <span class="module-nav__label">${cfg.shortLabelsByModuleId[module.id] || module.label || module.id}</span>
           </button>
         `;
@@ -41,7 +42,7 @@ function renderDesktopNavigation(activeModuleId) {
           data-sync-indicator
           role="status"
           aria-live="polite"
-        >${cfg.getSyncIndicatorState().emoji}</span>
+        >${iconeDepuisEmoji(cfg.getSyncIndicatorState().emoji)}</span>
       </div>
     `;
 }
@@ -61,7 +62,7 @@ function renderMobileNavigation(activeModuleId) {
           aria-pressed="${isActive}"
           aria-current="${isActive ? 'page' : 'false'}"
         >
-          <span class="mobile-bar__icon" aria-hidden="true">${module.icon || '•'}</span>
+          <span class="mobile-bar__icon" aria-hidden="true">${iconeDepuisEmoji(module.icon) || '•'}</span>
           <span class="mobile-bar__label">${cfg.shortLabelsByModuleId[module.id] || module.label || module.id}</span>
         </button>
       `;
@@ -79,7 +80,7 @@ function renderMobileNavigation(activeModuleId) {
           data-sync-indicator
           role="status"
           aria-live="polite"
-        >${cfg.getSyncIndicatorState().emoji}</span>
+        >${iconeDepuisEmoji(cfg.getSyncIndicatorState().emoji)}</span>
       </div>
     </div>
   `;
@@ -153,7 +154,7 @@ function updateSyncIndicatorInNav() {
   const el = navContainer.querySelector('[data-sync-indicator]');
   if (!(el instanceof HTMLElement)) return;
   const s = cfg.getSyncIndicatorState();
-  el.textContent = s.emoji;
+  el.innerHTML = iconeDepuisEmoji(s.emoji);
   el.title = s.label;
   el.setAttribute('aria-label', s.label);
 }

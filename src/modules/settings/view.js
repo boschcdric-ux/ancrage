@@ -1,6 +1,7 @@
 /**
  * Marquage de la vue Réglages (page scrollable, pas de modale).
  */
+import { iconeDepuisEmoji } from '../../core/icons.js';
 
 function escapeHtml(text) {
   return String(text)
@@ -20,7 +21,7 @@ export function createSettingsMarkup(moduleRows, themeOptions, notifications, pa
     .map(
       (row) => `
         <div class="settings-module-row">
-          <span class="settings-module-row__icon" aria-hidden="true">${row.icon || '•'}</span>
+          <span class="settings-module-row__icon" aria-hidden="true">${iconeDepuisEmoji(row.icon) || '•'}</span>
           <span class="settings-module-row__label">${escapeHtml(row.label)}</span>
           <button
             type="button"
@@ -44,7 +45,7 @@ export function createSettingsMarkup(moduleRows, themeOptions, notifications, pa
           data-settings-theme="${escapeHtml(o.id)}"
           aria-pressed="${o.active}"
         >
-          <span class="settings-theme__icon" aria-hidden="true">${o.icon}</span>
+          <span class="settings-theme__icon" aria-hidden="true">${iconeDepuisEmoji(o.icon)}</span>
           <span class="settings-theme__label">${escapeHtml(o.label)}</span>
         </button>`
     )
