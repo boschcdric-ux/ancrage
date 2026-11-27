@@ -13,8 +13,11 @@ const norme = (l) => l.trim().replace(/\s+/g, ' ');
 const glue = (l) => /^(import\b|export\b\s*(\{|\*|default\s+[A-Za-z_$][\w$]*;?$)|\} from |\/\/|\/\*|\*)/.test(l) || l === '';
 const compte = (texte) => {
   const m = new Map();
+  let dansImport = false;   // bloc « import { … } from » sur plusieurs lignes : de la colle, pas du code
   for (const brut of texte.split('\n')) {
     const l = norme(brut);
+    if (dansImport) { if (/\}\s*from\b/.test(l)) dansImport = false; continue; }
+    if (/^(import|export)\s*\{[^}]*$/.test(l)) { dansImport = true; continue; }
     if (glue(l)) continue;
     // « export function f » / « export const x » : on compare sans le mot export
     const k = l.replace(/^export (default )?/, '');
