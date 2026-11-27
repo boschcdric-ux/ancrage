@@ -1,0 +1,12 @@
+/* Gouttière unique des modules sur mobile : 16 px à gauche et à droite, pour tous.
+   Sur mobile le conteneur est pleine largeur (sans marge) : chaque module doit donc poser la sienne,
+   et plusieurs la posaient à 0, 12, 16 ou 24 px. Ce fichier les ramène à la même valeur.
+   Le sélecteur par id passe devant les feuilles des modules (chargées plus tard). */
+#app[data-nav-layout="mobile-bar"] #app-module-content :is(
+  .dashboard, .weather, .shopping, .calendar, .recipes, .tasks, .habits, .journal, .mood,
+  .capture, .pomodoro, .meds, .memo, .breathing, .now, .planning, .settings-root, .budget
+) {
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+  box-sizing: border-box;
+}
