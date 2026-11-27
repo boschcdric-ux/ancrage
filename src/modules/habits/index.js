@@ -1,7 +1,6 @@
 import './style.css';
 import { save, load, generateUUID, remove } from '../../core/storage.js';
 import { createHabitsView, createDashboardPreview } from './view.js';
-import { iconeDepuisEmoji } from '../../core/icons.js';
 
 const HABITS_KEY = 'habits:list';
 const COMPLETIONS_KEY = 'habits:completions';
