@@ -10,8 +10,10 @@
   isolation: isolate;
 }
 
-.btn-primary:hover {
-  background: var(--accent);
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--accent);
+  }
 }
 
 .btn-primary::before {
@@ -29,11 +31,17 @@
   pointer-events: none;
 }
 
-.btn-primary:hover::before,
 .btn-primary:focus-visible::before,
 .btn-primary:active::before {
   top: -45%;
   transform: translateX(-50%) scale(0.8, 1.3);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover::before {
+    top: -45%;
+    transform: translateX(-50%) scale(0.8, 1.3);
+  }
 }
 
 .btn-primary:disabled::before {

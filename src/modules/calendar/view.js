@@ -1,5 +1,5 @@
 import { escapeHtml, formatInputDate, formatInputTime } from '../../core/format.js';
-import { iconeDepuisEmoji } from '../../core/icons.js';
+import { icone, iconeDepuisEmoji } from '../../core/icons.js';
 
 const REMINDER_MINUTE_PRESETS = [0, 5, 10, 15, 30, 60, 120, 1440];
 
@@ -182,27 +182,55 @@ function formatDetailDateRange(event) {
   return `${dateLabel} · ${startTime} - ${endDateLabel} · ${endTime}`;
 }
 
-function createMiniUpcoming(upcomingEvents) {
-  if (!upcomingEvents.length) {
-    return '<p class="calendar-mini__empty">Aucun événement à venir.</p>';
-  }
-
+function createEventRow(event) {
   return `
-    <ul class="calendar-mini__list">
-      ${upcomingEvents
+    <li>
+      <button
+        type="button"
+        class="calendar-row"
+        data-color="${escapeHtml(event.color)}"
+        data-event-open="${escapeHtml(event.id)}"
+        data-occurrence="${escapeHtml(event.occurrenceDateTime)}"
+      >
+        <span class="calendar-row__time">${escapeHtml(event.timeLabel || '')}</span>
+        <span class="calendar-row__title">${escapeHtml(event.title)}</span>
+        <span class="calendar-row__flags" aria-hidden="true">
+          ${event.isRecurring ? icone('refresh-cw', { taille: 1 }) : ''}
+          ${event.hasTask ? icone('link', { taille: 1 }) : ''}
+        </span>
+      </button>
+    </li>
+  `;
+}
+
+function createAgendaView(agenda) {
+  if (agenda.empty) {
+    return `
+      <section class="calendar-agenda card animate-fade-in" aria-label="Agenda">
+        <p class="calendar-agenda__empty">Rien de prévu dans les 45 prochains jours.</p>
+      </section>
+    `;
+  }
+  return `
+    <section class="calendar-agenda animate-fade-in" aria-label="Agenda">
+      ${agenda.days
         .map(
-          (item) => `
-            <li class="calendar-mini__item">
-              <span class="calendar-mini__when">
-                <span class="calendar-mini__when-day">${escapeHtml(item.whenLabel)}</span>
-                <span class="calendar-mini__when-time">${escapeHtml(item.timeLabel)}</span>
-              </span>
-              <span class="calendar-mini__title">${escapeHtml(item.title)}</span>
-            </li>
+          (day) => `
+            <div class="calendar-agenda__day card ${day.isToday ? 'calendar-agenda__day--today' : ''}">
+              <h2 class="calendar-agenda__heading">
+                ${
+                  day.label
+                    ? `<span class="calendar-agenda__label">${escapeHtml(day.label)}</span>
+                <span class="calendar-agenda__long">${escapeHtml(day.longLabel)}</span>`
+                    : `<span class="calendar-agenda__label">${escapeHtml(capitalizeFrLabel(day.longLabel))}</span>`
+                }
+              </h2>
+              <ul class="calendar-rows">${day.events.map(createEventRow).join('')}</ul>
+            </div>
           `
         )
         .join('')}
-    </ul>
+    </section>
   `;
 }
 
@@ -210,40 +238,25 @@ function createMonthCell(dayData) {
   const classes = ['calendar-month__cell'];
   if (!dayData.inMonth) classes.push('calendar-month__cell--muted');
   if (dayData.isToday) classes.push('calendar-month__cell--today');
+  if (dayData.isSelected) classes.push('calendar-month__cell--selected');
 
-  const eventItems = dayData.events.slice(0, 3);
-  const hiddenCount = dayData.events.length - eventItems.length;
+  const dots = dayData.events.slice(0, 3);
+  const hiddenCount = dayData.events.length - dots.length;
+  const count = dayData.events.length;
+  const label = `${dayData.date}${count ? `, ${count} événement${count > 1 ? 's' : ''}` : ''}${dayData.isToday ? ', aujourd\'hui' : ''}`;
 
   return `
     <button
       type="button"
       class="${classes.join(' ')}"
       data-day-cell="${dayData.date}"
-      aria-label="Jour ${dayData.date}"
+      aria-label="${escapeHtml(label)}"
+      aria-pressed="${dayData.isSelected ? 'true' : 'false'}"
     >
       <span class="calendar-month__date">${dayData.dayNumber}</span>
-      <span class="calendar-month__events">
-        ${eventItems
-          .map(
-            (event) => `
-              <span
-                class="calendar-dot calendar-dot--${event.color}"
-                data-event-open="${event.id}"
-                data-occurrence="${event.occurrenceDateTime}"
-                title="${escapeHtml(event.title)}"
-              >
-                ${event.hasTask ? '<span class="calendar-dot__task">🔗</span>' : ''}
-                ${event.isRecurring ? '<span class="calendar-dot__recurrence">🔄</span>' : ''}
-                <span class="calendar-dot__label">${escapeHtml(event.title)}</span>
-              </span>
-            `
-          )
-          .join('')}
-        ${
-          hiddenCount > 0
-            ? `<span class="calendar-month__more" data-day-cell="${dayData.date}">+${hiddenCount} autres</span>`
-            : ''
-        }
+      <span class="calendar-month__dots" aria-hidden="true">
+        ${dots.map((event) => `<span class="calendar-pip" data-color="${escapeHtml(event.color)}"></span>`).join('')}
+        ${hiddenCount > 0 ? `<span class="calendar-month__more">+${hiddenCount}</span>` : ''}
       </span>
     </button>
   `;
@@ -263,6 +276,15 @@ function createMonthView(model) {
       <div class="calendar-month__grid">
         ${model.days.map((day) => createMonthCell(day)).join('')}
       </div>
+    </section>
+    <section class="calendar-selected card animate-fade-in" aria-label="Jour sélectionné">
+      <h2 class="calendar-selected__title">${escapeHtml(capitalizeFrLabel(model.selectedLabel))}</h2>
+      ${
+        model.selectedEvents.length
+          ? `<ul class="calendar-rows">${model.selectedEvents.map(createEventRow).join('')}</ul>`
+          : '<p class="calendar-selected__empty">Rien de prévu ce jour.</p>'
+      }
+      <button type="button" class="btn calendar-selected__open" data-open-day="${model.selectedDay}">Voir la journée</button>
     </section>
   `;
 }
@@ -531,19 +553,11 @@ function createCalendarView(model) {
     .map((year) => `<option value="${year}" ${year === currentYear ? 'selected' : ''}>${year}</option>`)
     .join('');
 
-  return `
-    <section class="calendar animate-fade-in">
-      <div class="calendar__header card">
-        <div class="calendar__top">
-          <h1 class="calendar__title">Calendrier</h1>
-          <div class="calendar__view-toggle" role="tablist" aria-label="Changer de vue">
-            <button type="button" class="btn ${model.viewMode === 'month' ? 'btn-primary' : ''}" data-view-mode="month">Mois</button>
-            <button type="button" class="btn ${model.viewMode === 'week' ? 'btn-primary' : ''}" data-view-mode="week">Semaine</button>
-            <button type="button" class="btn ${model.viewMode === 'day' ? 'btn-primary' : ''}" data-view-mode="day">Jour</button>
-          </div>
-        </div>
+  const periodNav = model.viewMode === 'agenda'
+    ? ''
+    : `
         <div class="calendar__toolbar">
-          <button type="button" class="btn" data-nav="prev">←</button>
+          <button type="button" class="btn" data-nav="prev" aria-label="Période précédente">${icone('arrow-left', { taille: 1.1 })}</button>
           <div class="calendar__period-wrap">
             <button
               type="button"
@@ -566,20 +580,33 @@ function createCalendarView(model) {
               <button type="button" class="btn calendar__jump-apply" data-jump-apply>Aller</button>
             </div>
           </div>
-          <button type="button" class="btn" data-nav="next">→</button>
+          <button type="button" class="btn" data-nav="next" aria-label="Période suivante">${icone('arrow-right', { taille: 1.1 })}</button>
+        </div>`;
+  const mode = model.viewMode === 'day' ? 'week' : model.viewMode;
+  const tab = (id, label) =>
+    `<button type="button" class="btn ${mode === id ? 'btn-primary' : ''}" role="tab" aria-selected="${mode === id ? 'true' : 'false'}" data-view-mode="${id}">${label}</button>`;
+
+  return `
+    <section class="calendar animate-fade-in">
+      <div class="calendar__header card">
+        <div class="calendar__top">
+          <h1 class="calendar__title">Agenda</h1>
+          <button type="button" class="btn btn-primary calendar__add" data-calendar-add>${icone('plus', { taille: 1.1 })} Ajouter</button>
         </div>
-        <div class="calendar-mini">
-          <h3>Prochains événements</h3>
-          ${createMiniUpcoming(model.upcoming)}
+        <div class="calendar__view-toggle" role="tablist" aria-label="Changer de vue">
+          ${tab('agenda', 'Agenda')}${tab('month', 'Mois')}${tab('week', 'Semaine')}
         </div>
+        ${periodNav}
       </div>
 
       ${
-        model.viewMode === 'month'
-          ? createMonthView(model.month)
-          : model.viewMode === 'week'
-            ? createWeekView(model.week)
-            : createDayView(referenceDate, model.day)
+        model.viewMode === 'agenda'
+          ? createAgendaView(model.agenda)
+          : model.viewMode === 'month'
+            ? createMonthView(model.month)
+            : model.viewMode === 'week'
+              ? createWeekView(model.week)
+              : createDayView(referenceDate, model.day)
       }
       ${createDetailPanel(model.detailPanel)}
     </section>

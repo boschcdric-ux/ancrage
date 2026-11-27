@@ -15,6 +15,7 @@ const TABLE = {
   '💾': 'save', '📂': 'folder-open', '🔔': 'bell', '📁': 'folder', '📌': 'pin', '✨': 'sparkles', '⭐': 'star',
   '👤': 'user', '🐕': 'dog', '🐱': 'cat', '🐾': 'paw-print', '📍': 'map-pin', '🗑': 'trash-2', '🗑️': 'trash-2',
   '✏️': 'pencil', '✏': 'pencil', '🖊️': 'pen', '🖊': 'pen', '🌿': 'leaf', '⏱': 'timer', '⏱️': 'timer', '🏖': 'tree-palm', '🏖️': 'tree-palm', '😴': 'moon-star',
+  '➕': 'plus', '🔗': 'link', '⬅️': 'arrow-left', '➡️': 'arrow-right',
 };
 const noms = [...new Set(Object.values(TABLE))].sort();
 const interieur = (nom) => {

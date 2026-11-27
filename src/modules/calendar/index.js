@@ -7,13 +7,17 @@ const TASKS_STORAGE_KEY = 'tasks:items';
 const NOTIFICATION_PROMPT_KEY = 'calendar:notifications:prompted';
 const SEMANTIC_COLORS = ['accent', 'success', 'warning', 'danger', 'info'];
 const HOURS = Array.from({ length: 15 }, (_, index) => index + 8);
+/** Nombre de jours affichés dans la vue Agenda. */
+const AGENDA_DAYS = 45;
 const DAY_TIMELINE_START_HOUR = 7;
 const DAY_TIMELINE_END_HOUR = 23;
 const DAY_TIMELINE_HOUR_COUNT = DAY_TIMELINE_END_HOUR - DAY_TIMELINE_START_HOUR + 1;
 
 let rootContainer = null;
 let events = [];
-let viewMode = 'month';
+let viewMode = 'agenda';
+/** Jour sélectionné dans la vue Mois (affiche ses événements sous la grille). */
+let selectedDay = toYmd(new Date());
 let referenceDate = new Date();
 let detailPanel = { open: false, eventId: null };
 let eventForm = { open: false, mode: 'create', eventId: null, form: createDefaultForm(new Date()) };
@@ -192,6 +196,10 @@ function getOccurrencesInRange(rangeStart, rangeEnd) {
 }
 
 function getVisibleRange() {
+  if (viewMode === 'agenda') {
+    const today = new Date();
+    return { start: startOfDay(today), end: endOfDay(addDays(today, AGENDA_DAYS - 1)) };
+  }
   if (viewMode === 'day') {
     return { start: startOfDay(referenceDate), end: endOfDay(referenceDate) };
   }
@@ -237,7 +245,65 @@ function createMonthModel(occurrences, range) {
   }
 
   const weekdays = Array.from({ length: 7 }, (_, index) => addDays(startOfWeek(referenceDate), index));
-  return { days, weekdays };
+  const inGrid = days.some((day) => day.date === selectedDay && day.inMonth);
+  if (!inGrid) {
+    const now = new Date();
+    const sameMonth = now.getFullYear() === referenceDate.getFullYear() && now.getMonth() === referenceDate.getMonth();
+    selectedDay = sameMonth ? toYmd(now) : toYmd(startOfMonth(referenceDate));
+  }
+  const selected = days.find((day) => day.date === selectedDay);
+  const selectedLabel = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }).format(
+    parseYmdLocal(selectedDay)
+  );
+  return {
+    days: days.map((day) => ({ ...day, isSelected: day.date === selectedDay })),
+    weekdays,
+    selectedDay,
+    selectedLabel,
+    selectedEvents: (selected?.events || []).map((event) => {
+      const occurrence = occurrences.find(
+        (item) => item.baseEventId === event.id && item.occurrenceDateTime === event.occurrenceDateTime
+      );
+      return occurrence ? toEventRow(occurrence) : { ...event, timeLabel: '' };
+    })
+  };
+}
+
+function timeLabelOf(date) {
+  return new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(date);
+}
+
+function toEventRow(item) {
+  return {
+    id: item.baseEventId,
+    occurrenceDateTime: item.occurrenceDateTime,
+    title: item.title,
+    color: item.color,
+    hasTask: item.hasTask,
+    isRecurring: item.isRecurring,
+    timeLabel: timeLabelOf(item.startDateTime)
+  };
+}
+
+function createAgendaModel(occurrences) {
+  const todayYmd = toYmd(new Date());
+  const groups = new Map();
+  for (const item of occurrences) {
+    if (!groups.has(item.occurrenceDate)) groups.set(item.occurrenceDate, []);
+    groups.get(item.occurrenceDate).push(item);
+  }
+  const longDate = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const days = [...groups.entries()].map(([date, list]) => {
+    const day = parseYmdLocal(date);
+    return {
+      date,
+      label: date === todayYmd ? "Aujourd'hui" : date === toYmd(addDays(new Date(), 1)) ? 'Demain' : '',
+      longLabel: longDate.format(day),
+      isToday: date === todayYmd,
+      events: list.map(toEventRow)
+    };
+  });
+  return { days, empty: days.length === 0 };
 }
 
 function parseYmdLocal(ymd) {
@@ -542,6 +608,7 @@ function navigatePeriod(direction) {
     return;
   }
   const copy = new Date(referenceDate);
+  if (viewMode === 'agenda') return;
   if (viewMode === 'month') {
     copy.setMonth(copy.getMonth() + (direction === 'next' ? 1 : -1));
   } else if (viewMode === 'day') {
@@ -613,6 +680,7 @@ function buildViewModel() {
     timeLabel: new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' }).format(occurrence.startDateTime)
   }));
 
+  const agendaModel = viewMode === 'agenda' ? createAgendaModel(occurrences) : null;
   const monthModel = viewMode === 'month' ? createMonthModel(occurrences, range) : null;
   const weekModel = viewMode === 'week' ? createWeekModel(occurrences, range) : null;
   const dayModel = viewMode === 'day' ? createDayModel(occurrences, referenceDate) : null;
@@ -621,6 +689,7 @@ function buildViewModel() {
     eventForm: eventFormModel,
     viewMode,
     referenceDate: referenceDate.toISOString(),
+    agenda: agendaModel,
     month: monthModel,
     week: weekModel,
     day: dayModel,
@@ -662,7 +731,7 @@ function bindEvents() {
     const viewBtn = target.closest('[data-view-mode]');
     if (viewBtn instanceof HTMLButtonElement) {
       const nextMode = viewBtn.dataset.viewMode;
-      if (nextMode === 'month' || nextMode === 'week' || nextMode === 'day') {
+      if (nextMode === 'agenda' || nextMode === 'month' || nextMode === 'week' || nextMode === 'day') {
         viewMode = nextMode;
         render();
       }
@@ -708,9 +777,29 @@ function bindEvents() {
       return;
     }
 
+    const addBtn = target.closest('[data-calendar-add]');
+    if (addBtn instanceof HTMLElement) {
+      const date = viewMode === 'month' ? selectedDay : viewMode === 'agenda' ? toYmd(new Date()) : toYmd(referenceDate);
+      openCreatePanel(date, '09:00');
+      return;
+    }
+
+    const openDayBtn = target.closest('[data-open-day]');
+    if (openDayBtn instanceof HTMLElement && openDayBtn.dataset.openDay) {
+      referenceDate = parseYmdLocal(openDayBtn.dataset.openDay);
+      viewMode = 'day';
+      render();
+      return;
+    }
+
     const dayCell = target.closest('[data-day-cell]');
     if (dayCell instanceof HTMLElement && dayCell.dataset.dayCell) {
-      if (viewMode === 'month' || viewMode === 'week') {
+      if (viewMode === 'month') {
+        selectedDay = dayCell.dataset.dayCell;
+        render();
+        return;
+      }
+      if (viewMode === 'week') {
         referenceDate = parseYmdLocal(dayCell.dataset.dayCell);
         viewMode = 'day';
         jumpMenuOpen = false;
@@ -826,6 +915,9 @@ const calendarModule = {
   init(container) {
     rootContainer = container;
     events = readEvents();
+    viewMode = 'agenda';
+    referenceDate = new Date();
+    selectedDay = toYmd(new Date());
     requestNotificationPermissionOnce();
     render();
     bindEvents();

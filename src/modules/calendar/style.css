@@ -1623,3 +1623,194 @@
     gap: var(--space-3);
   }
 }
+
+/* ═══ Refonte Agenda : liste par jour, bouton Ajouter, mois en points ═══ */
+.calendar .calendar__header .calendar__top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.calendar .calendar__add {
+  min-height: 44px;
+  padding-inline: var(--space-5);
+  flex-shrink: 0;
+}
+
+.calendar .calendar__view-toggle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.calendar .calendar__view-toggle .btn {
+  min-height: 44px;
+  justify-content: center;
+}
+
+/* Une liste d'événements, quelle que soit la vue */
+.calendar-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.calendar-row {
+  --c: var(--accent);
+  display: grid;
+  grid-template-columns: 3.4rem 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--c);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.calendar-row:hover {
+  background: var(--bg-hover);
+}
+
+.calendar-row[data-color="success"] { --c: var(--success); }
+.calendar-row[data-color="warning"] { --c: var(--warning); }
+.calendar-row[data-color="danger"]  { --c: var(--danger); }
+.calendar-row[data-color="info"]    { --c: var(--info); }
+
+.calendar-row__time {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+}
+
+.calendar-row__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.calendar-row__flags {
+  display: inline-flex;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+/* Agenda : un paquet par jour */
+.calendar-agenda {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.calendar-agenda__day--today {
+  border-color: var(--accent);
+}
+
+.calendar-agenda__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-base);
+}
+
+.calendar-agenda__long {
+  font-size: var(--text-sm);
+  font-weight: var(--font-normal);
+  color: var(--text-secondary);
+}
+
+.calendar-agenda__empty,
+.calendar-selected__empty {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Mois : points de couleur, cellules compactes */
+.calendar .calendar-month__cell {
+  min-height: 3.25rem;
+  padding: var(--space-1);
+  gap: var(--space-1);
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+}
+
+.calendar .calendar-month__date {
+  font-size: var(--text-sm);
+}
+
+.calendar .calendar-month__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 8px;
+}
+
+.calendar-pip {
+  --c: var(--accent);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.calendar-pip[data-color="success"] { --c: var(--success); }
+.calendar-pip[data-color="warning"] { --c: var(--warning); }
+.calendar-pip[data-color="danger"]  { --c: var(--danger); }
+.calendar-pip[data-color="info"]    { --c: var(--info); }
+
+.calendar .calendar-month__more {
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+/* Jour sélectionné : bordure épaisse + fond (pas seulement la couleur) */
+.calendar .calendar-month__cell--selected {
+  border: 2px solid var(--accent);
+  background: var(--accent-soft);
+  font-weight: var(--font-semibold);
+}
+
+.calendar-selected {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.calendar-selected__title {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.calendar-selected__open {
+  justify-self: start;
+  min-height: 44px;
+}
+
+.calendar .calendar__header .calendar__title {
+  width: auto;
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+/* Le bouton d'aide flottant (« ? ») ne doit pas recouvrir « Enregistrer » */
+.calendar-form-screen__header {
+  padding-right: 3.25rem;
+}
+
+.calendar .calendar__header .calendar__top {
+  padding-top: var(--space-3);
+}
