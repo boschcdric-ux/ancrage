@@ -23,6 +23,32 @@ function setPalette(palette) {
   applyPalette();
 }
 
+const SURFACE_KEY = 'ancrage-surface';
+const SURFACES = ['plat', 'relief'];
+
+function getSurface() {
+  try {
+    const x = localStorage.getItem(SURFACE_KEY) || 'plat';
+    return SURFACES.includes(x) ? x : 'plat';
+  } catch {
+    return 'plat';
+  }
+}
+
+function setSurface(surface) {
+  const x = SURFACES.includes(surface) ? surface : 'plat';
+  try {
+    if (x === 'plat') localStorage.removeItem(SURFACE_KEY); else localStorage.setItem(SURFACE_KEY, x);
+  } catch { /* stockage indisponible : le style vaut pour la session */ }
+  applySurface();
+}
+
+function applySurface() {
+  const x = getSurface();
+  if (x === 'relief') document.documentElement.setAttribute('data-surface', 'relief');
+  else document.documentElement.removeAttribute('data-surface');
+}
+
 function applyPalette() {
   const p = getPalette();
   if (p) document.documentElement.setAttribute('data-palette', p);
@@ -86,9 +112,10 @@ function getThemeUiSelectionState() {
 
 function initTheme() {
   applyPalette();
+  applySurface();
   applyTheme(getActiveTheme());
   // Vérification toutes les minutes
   setInterval(() => applyTheme(getActiveTheme()), 60_000);
 }
 
-export { getPalette, setPalette, PALETTES, initTheme, setThemeOverride, getActiveTheme, removeThemeOverride, getThemeUiSelectionState, THEMES };
+export { getSurface, setSurface, SURFACES, getPalette, setPalette, PALETTES, initTheme, setThemeOverride, getActiveTheme, removeThemeOverride, getThemeUiSelectionState, THEMES };

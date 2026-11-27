@@ -15,7 +15,7 @@ function escapeHtml(text) {
  * @param {Array<{ id: string; icon: string; label: string; active: boolean }>} themeOptions
  * @param {{ kind: 'unsupported' | 'granted' | 'denied' | 'prompt' }} notifications
  */
-export function createSettingsMarkup(moduleRows, themeOptions, notifications, paletteOptions = []) {
+export function createSettingsMarkup(moduleRows, themeOptions, notifications, paletteOptions = [], surfaceOptions = []) {
   const rowsHtml = moduleRows
     .map(
       (row) => `
@@ -67,6 +67,20 @@ export function createSettingsMarkup(moduleRows, themeOptions, notifications, pa
     )
     .join('');
 
+  const surfaceHtml = surfaceOptions
+    .map(
+      (o) => `
+        <button
+          type="button"
+          class="settings-theme__btn ${o.active ? 'is-active' : ''}"
+          data-settings-surface="${escapeHtml(o.id)}"
+          aria-pressed="${o.active}"
+        >
+          <span class="settings-theme__label">${escapeHtml(o.label)}</span>
+        </button>`
+    )
+    .join('');
+
   let notificationsInner = '';
   if (notifications.kind === 'unsupported') {
     notificationsInner =
@@ -108,6 +122,13 @@ export function createSettingsMarkup(moduleRows, themeOptions, notifications, pa
         <h2 id="settings-palette-heading" class="settings-section__title">Palette</h2>
         <div class="settings-theme-grid" role="group" aria-label="Choix de la palette de couleurs">
           ${paletteHtml}
+        </div>
+      </section>` : ''}
+
+      ${surfaceHtml ? `<section class="settings-section" aria-labelledby="settings-surface-heading">
+        <h2 id="settings-surface-heading" class="settings-section__title">Cartes</h2>
+        <div class="settings-theme-grid" role="group" aria-label="Style des cartes">
+          ${surfaceHtml}
         </div>
       </section>` : ''}
 

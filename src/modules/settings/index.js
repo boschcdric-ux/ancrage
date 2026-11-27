@@ -5,7 +5,9 @@ import {
   removeThemeOverride,
   getThemeUiSelectionState,
   getPalette,
-  setPalette
+  setPalette,
+  getSurface,
+  setSurface
 } from '../../core/theme.js';
 import { APERCUS } from '../../style/palettes/apercus.js';
 import { createSettingsMarkup } from './view.js';
@@ -75,6 +77,16 @@ const PALETTE_OPTIONS = [
     swatch
   }))
 ];
+
+const SURFACE_OPTIONS = [
+  { id: 'plat', label: 'Plat' },
+  { id: 'relief', label: 'Relief' }
+];
+
+function buildSurfaceOptions() {
+  const courante = getSurface();
+  return SURFACE_OPTIONS.map((o) => ({ ...o, active: o.id === courante }));
+}
 
 function buildPaletteOptions() {
   const courante = getPalette();
@@ -341,7 +353,8 @@ function render() {
     buildModuleRows(),
     buildThemeOptions(),
     getNotificationUiState(),
-    buildPaletteOptions()
+    buildPaletteOptions(),
+    buildSurfaceOptions()
   );
 }
 
@@ -391,6 +404,13 @@ function bindEvents() {
     const paletteBtn = target.closest('[data-settings-palette]');
     if (paletteBtn instanceof HTMLButtonElement && paletteBtn.dataset.settingsPalette !== undefined) {
       setPalette(paletteBtn.dataset.settingsPalette);
+      render();
+      return;
+    }
+
+    const surfaceBtn = target.closest('[data-settings-surface]');
+    if (surfaceBtn instanceof HTMLButtonElement && surfaceBtn.dataset.settingsSurface) {
+      setSurface(surfaceBtn.dataset.settingsSurface);
       render();
       return;
     }

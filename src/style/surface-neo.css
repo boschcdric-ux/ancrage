@@ -1,0 +1,26 @@
+/* Style de cartes « relief » (néomorphique) — option des réglages : <html data-surface="relief">.
+   Inspiré de la carte néomorphique d'adamgiebl (Uiverse.io, MIT, Copyright (c) 2023 Uiverse.io) :
+   la carte a la couleur du fond ; une ombre claire (haut gauche) et une ombre sombre (bas droite) la font ressortir.
+   Les deux ombres sont dérivées de la couleur de fond de chaque palette, en clair comme en sombre.
+   Le texte, les bordures de focus et les contrastes ne changent pas. */
+
+:root {
+  --neo-light: color-mix(in srgb, var(--bg-primary) 35%, #ffffff);
+  --neo-dark: color-mix(in srgb, var(--bg-primary) 86%, #000000);
+  --neo-distance: 6px;
+  --neo-flou: 14px;
+}
+
+[data-theme="dark"],
+[data-theme="warm"] {
+  --neo-light: color-mix(in srgb, var(--bg-primary) 94%, #ffffff);
+  --neo-dark: color-mix(in srgb, var(--bg-primary) 35%, #000000);
+}
+
+[data-surface="relief"] .card {
+  background: var(--bg-primary);
+  border: none;
+  box-shadow:
+    var(--neo-distance) var(--neo-distance) var(--neo-flou) var(--neo-dark),
+    calc(var(--neo-distance) * -1) calc(var(--neo-distance) * -1) var(--neo-flou) var(--neo-light);
+}

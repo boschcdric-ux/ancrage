@@ -3,6 +3,7 @@
 import './core/styles.css';
 import './style/fonts.css';
 import './style/palettes.css';
+import './style/surface-neo.css';
 import {
   syncFromPocketBase,
   getSyncIndicatorState,
